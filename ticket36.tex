@@ -1,0 +1,107 @@
+\section{Кривые в пространстве}
+
+\subsection*{Основные понятия}
+Пусть в $\mathbb{R}^3$ (декартова прямоугольная система координат $Oxyz$) задано отображение:
+$$ \begin{cases} x = x(t) \\ y = y(t) \\ z = z(t) \end{cases}, \quad t \in [\alpha, \beta], \quad x(t), y(t), z(t) \in C^0([\alpha, \beta]). \eqno(*) $$
+Говорят, что задано непрерывное отображение $[\alpha, \beta] \to \mathbb{R}^3$.
+Числа $x(t), y(t), z(t)$ называются координатами точки $M(t)$ (или координатами радиус-вектора $\vec{r}(t)$).
+$\vec{OM} = \vec{r}(t) = (x(t), y(t), z(t))$.
+
+Если $t$ — время, то уравнение (*) определяет закон движения точки $M(t)$, а множество $\{M(t) : t \in [\alpha, \beta]\}$ — путь точки, которая движется по закону (*).
+
+\begin{definition}
+	Пусть $t_1, t_2 \in [\alpha, \beta]$, $t_1 \ne t_2$. Говорят, что точка $M(t_2)$ следует за точкой $M(t_1)$, если $t_1 < t_2$ (возникает порядок на множестве точек).
+\end{definition}
+
+\begin{definition}
+	Упорядоченное таким способом множество $K$ называется \textbf{простой кривой} $\Gamma$.
+	В координатной форме: $\Gamma = \{x=x(t), y=y(t), z=z(t), \alpha \le t \le \beta\}$.
+	В векторной форме: $\Gamma = \{\vec{r} = \vec{r}(t), \alpha \le t \le \beta\}$.
+\end{definition}
+
+\begin{definition}
+	Переменная $t$ в уравнениях (*) называется \textbf{параметром} кривой $\Gamma$.
+	Точки $M(\alpha)$ и $M(\beta)$ называют начальной и конечной точками кривой $\Gamma$.
+\end{definition}
+
+\textbf{Параметризуемые кривые:}
+Если для любых $t_1 \ne t_2$ выполняется $M(t_1) \ne M(t_2)$, то отображение (*) — биекция.
+В этом случае уравнения (*) задают \textbf{параметризованную простую кривую}.
+
+\begin{definition}
+	Кривая называется \textbf{замкнутой}, если $\vec{r}(\alpha) = \vec{r}(\beta)$ (начало совпадает с концом).
+	Замкнутая кривая, не имеющая точек самопересечения (кроме совпадения $M(\alpha)$ и $M(\beta)$), называется \textbf{простым контуром}.
+\end{definition}
+
+\begin{definition}
+	Точка $M_1(x_1, y_1, z_1)$ называется \textbf{точкой самопересечения} (кратной точкой), если существуют $t_1 \ne t_2 \in [\alpha, \beta]$ (не концы), такие что $\vec{r}(t_1) = \vec{r}(t_2)$.
+\end{definition}
+
+\subsection*{Касательная к кривой}
+Пусть $\Gamma = \{\vec{r} = \vec{r}(t), \alpha \le t \le \beta\}$.
+\begin{itemize}
+	\item $\vec{r}(t)$ — вектор-функция, дифференцируемая в точке $t_0 \in [\alpha, \beta]$.
+	\item $\vec{r}'(t_0) \ne \vec{0}$.
+\end{itemize}
+Рассмотрим секущую $M_0 M$, где $M_0 = M(t_0)$, $M = M(t_0 + \Delta t)$.
+Вектор секущей: $\vec{M_0 M} = \Delta \vec{r} = \vec{r}(t_0 + \Delta t) - \vec{r}(t_0)$.
+Так как функция дифференцируема: $\Delta \vec{r} = \vec{r}'(t_0) \Delta t + \bar{o}(\Delta t)$.
+Направление секущей определяется вектором $\frac{\Delta \vec{r}}{\Delta t} \xrightarrow{\Delta t \to 0} \vec{r}'(t_0)$.
+
+\begin{definition}
+	Если существует предельное положение секущей $M_0 M$ при $M \to M_0$ (то есть при $\Delta t \to 0$), то прямая, занимающая это положение, называется \textbf{касательной} к кривой $\Gamma$ в точке $M_0$.
+\end{definition}
+
+\begin{property}
+	Если $\vec{r}'(t_0) \ne \vec{0}$, то существует касательная к кривой $\Gamma$ в точке $M_0$, и уравнение касательной имеет вид:
+	$$ \vec{r}_{\text{кас}}(t) = \vec{r}(t_0) + \vec{r}'(t_0) \lambda, \quad \lambda \in \mathbb{R}. $$
+	В координатной форме (каноническое уравнение):
+	$$ \frac{x - x(t_0)}{x'(t_0)} = \frac{y - y(t_0)}{y'(t_0)} = \frac{z - z(t_0)}{z'(t_0)}. $$
+\end{property}
+
+\subsection*{Гладкая кривая}
+
+\begin{definition}
+	Кривая $\Gamma = \{\vec{r}=\vec{r}(t)\}$ называется \textbf{дифференцируемой}, если вектор-функция $\vec{r}(t)$ дифференцируема на $[\alpha, \beta]$.
+\end{definition}
+
+\begin{definition}
+	Точка $M_0 \in \Gamma$ (где $\vec{r}(t_0) = \vec{OM_0}$) называется \textbf{неособой точкой}, если $\vec{r}'(t_0) \ne \vec{0}$.
+	Если $\vec{r}'(t_0) = \vec{0}$, то точка называется \textbf{особой}.
+	В любой неособой точке существует касательная.
+\end{definition}
+
+\begin{definition}
+	Кривая $\Gamma$ называется \textbf{гладкой}, если:
+	\begin{enumerate}
+		\item $\vec{r}(t) \in C^1([\alpha, \beta])$ (непрерывно дифференцируема).
+		\item $\Gamma$ не имеет особых точек, т.е. $|\vec{r}'(t)| \ne 0$ для всех $t \in [\alpha, \beta]$.
+	\end{enumerate}
+\end{definition}
+
+\begin{definition}
+	Если кривая состоит из конечного числа гладких кусков, она называется \textbf{кусочно-гладкой}.
+\end{definition}
+
+\subsection*{Длина дуги кривой}
+Пусть $\Gamma = \{\vec{r}=\vec{r}(t), \alpha \le t \le \beta\}$.
+Рассмотрим разбиение отрезка $[\alpha, \beta]$ точками $\alpha = t_0 < t_1 < \dots < t_n = \beta$.
+Этому соответствует набор точек $M_k = M(t_k)$ на кривой.
+Совокупность отрезков $[M_{k-1}, M_k]$ образует ломаную $P_n$, вписанную в кривую.
+Длина ломаной: $L(P_n) = \sum_{k=1}^n |\vec{r}(t_k) - \vec{r}(t_{k-1})|$.
+
+\begin{definition}
+	Если множество длин вписанных ломаных $\{L(P_n)\}$ ограничено сверху, то кривая называется \textbf{спрямляемой}, а число $L = \sup \{L(P_n)\}$ называется \textbf{длиной кривой} $\Gamma$.
+\end{definition}
+
+\begin{theorem}[Об оценке длины кривой]
+	Пусть кривая $\Gamma$ задана непрерывно дифференцируемой функцией $\vec{r}(t)$ ($\Gamma \in C^1$). Тогда она спрямляема, и её длина удовлетворяет неравенству:
+	$$ L \le (\beta - \alpha) \max_{t \in [\alpha, \beta]} |\vec{r}'(t)|. $$
+\end{theorem}
+\begin{proof}
+	Рассмотрим звено ломаной: $|\vec{r}(t_k) - \vec{r}(t_{k-1})|$. По теореме Лагранжа (для вектор-функций):
+	$$ |\vec{r}(t_k) - \vec{r}(t_{k-1})| \le \max_{\xi \in [t_{k-1}, t_k]} |\vec{r}'(\xi)| \cdot (t_k - t_{k-1}). $$
+	Так как $\vec{r}'(t)$ непрерывна на компакте, она ограничена: $|\vec{r}'(t)| \le C$.
+	$$ L(P_n) = \sum |\Delta \vec{r}_k| \le \sum C \Delta t_k = C (\beta - \alpha). $$
+	Множество длин ограничено $\implies$ кривая спрямляема.
+\end{proof}

@@ -1,0 +1,96 @@
+\section{Критерий измеримости множества в $\mathbb{R}^n$}
+
+% Основано на странице 32 рукописи
+
+\begin{lemma}
+	Если $A \subset \mathbb{R}^n$, $A$ --- связное, $B \subset \mathbb{R}^n$, и $A \cap \partial B = \emptyset$, то выполняется одно из двух:
+	\begin{equation*}
+		\left[ 
+		\begin{aligned}
+			&A \subset \text{int} B \\
+			&A \subset \text{int} B^c
+		\end{aligned}
+		\right.
+	\end{equation*}
+\end{lemma}
+
+\begin{proof}
+	От противного: пусть $\exists$ точки $a \in A$ и $b \in A$ такие, что:
+	\begin{equation*}
+		\begin{cases}
+			a \in \text{int} A \quad (\text{в записи: } a \in \text{int} B) \\
+			b \in \text{int} B \quad (\text{в записи: } b \in \text{int} B^c)
+		\end{cases}
+	\end{equation*}
+	Так как $A$ связное, то существует путь $\Gamma \subset A$, соединяющий $a$ и $b$ ($\Gamma = \Gamma_U \cup \Gamma_V$).
+	Тогда, если $\Gamma_{a \dots} \subset \Gamma$ и $\Gamma_{b \dots} \subset B^c$, то существует точка $\xi \in \Gamma$, которая разделяет эти два класса (не пусто), по теореме об отделимости (или связности).
+	Причем $\xi \notin \text{int} B \Rightarrow \xi \in \partial B$.
+	Но $\xi \in \Gamma \Rightarrow \xi \in A$.
+	Получили противоречие с условием $A \cap \partial B = \emptyset$.
+\end{proof}
+
+\begin{theorem}[Критерий измеримости множества в $\mathbb{R}^n$]
+	Множество $\Omega \subset \mathbb{R}^n$ измеримо по Жордану $\iff$
+	\[
+	\begin{cases}
+		\Omega - \text{ограничено} \\
+		m(\partial \Omega) = 0
+	\end{cases}
+	\]
+\end{theorem}
+
+\begin{proof}
+	\textbf{Необходимость ($\Rightarrow$).}
+	Пусть $\Omega$ --- измеримое по Жордану множество.
+	$\Rightarrow \Omega$ ограничено (по определению измеримости оно зажато между клеточными множествами).
+	$\Rightarrow \forall \varepsilon > 0 \ \exists A, B$ --- КМ (клеточные множества):
+	\begin{equation*}
+		\begin{cases}
+			A \subset \Omega \subset B \\
+			m(B) - m(A) < \varepsilon
+		\end{cases}
+	\end{equation*}
+	Заметим, что $\partial \Omega \subset B \setminus A$ (без ограничения общности, так как граница лежит между внутренним и внешним приближением).
+	Тогда:
+	\begin{equation*}
+		m(\partial \Omega) \le m(B \setminus A) \overset{(1)}{=} m(B) - m(A) < \varepsilon.
+	\end{equation*}
+	Свойство (1) следует из аддитивности меры для клеточных множеств.
+	Так как $\varepsilon$ произвольно, то $m(\partial \Omega) = 0$.
+	
+	\textbf{Достаточность ($\Leftarrow$).}
+	Пусть $\Omega$ --- ограничено в $\mathbb{R}^n$ и $m(\partial \Omega) = 0$.
+	Заключим $\Omega$ в клетку $\Pi$: $\Omega \subset \Pi$.
+	
+	Пусть $\forall \varepsilon > 0$. Построим $C$ --- клеточное множество, покрывающее границу:
+	\begin{equation*}
+		\partial \Omega \subset C \implies m(C) < \varepsilon.
+	\end{equation*}
+	Рассмотрим множество $\Pi \setminus C$. Это клеточное множество (КМ).
+	Представим его как объединение непересекающихся клеток:
+	\begin{equation*}
+		\Pi \setminus C = \bigcup_{i=1}^N \Pi_i.
+	\end{equation*}
+	Так как $C$ покрывает границу, то $\partial \Omega \cap \Pi_i = \emptyset$.
+	По Лемме (см. выше), так как $\Pi_i$ связны (клетки связны), то для каждого $i$:
+	\begin{equation*}
+		\left[ 
+		\begin{aligned}
+			&\Pi_i \subset \Omega \\
+			&\Pi_i \subset \Omega^c \quad (\text{вне } \Omega)
+		\end{aligned}
+		\right.
+	\end{equation*}
+	Занумеруем $\Pi_i$ так: $\{\Pi_1, \dots, \Pi_k\} \subset \Omega$ и $\{\Pi_{k+1}, \dots, \Pi_N\} \cap \Omega \neq \emptyset$ (на самом деле они во внешности).
+	
+	Положим:
+	\begin{equation*}
+		A = \bigcup_{i=1}^k \Pi_i, \quad B = A \cup C = \Pi \setminus \left( \bigcup_{i=k+1}^N \Pi_i \right).
+	\end{equation*}
+	Тогда $A \subset \Omega \subset B$.
+	Оценим разность мер:
+	\begin{equation*}
+		m(B) - m(A) = m(C) < \varepsilon.
+	\end{equation*}
+	Следовательно, $\Omega$ --- измеримое по Жордану.
+\end{proof}

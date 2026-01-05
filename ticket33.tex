@@ -1,0 +1,78 @@
+\section{Формула замены переменных в кратном интеграле}
+
+\begin{theorem}
+	Пусть выполняются условия:
+	\begin{enumerate}
+		\item Отображение $F: \Omega \to \mathbb{R}^n$, где $\Omega \subset \mathbb{R}^n$ — открытое множество в $\mathbb{R}^n$.
+		\item Область интегрирования $\Omega \xrightarrow{F} \Omega^*$.
+		\item Функции $x_i = \varphi_i(\xi_1, \dots, \xi_n)$, $i=\overline{1,n}$:
+		\begin{itemize}
+			\item частные производные $\frac{\partial \varphi_i}{\partial \xi_j}$ определены в $G$;
+			\item частные производные $\frac{\partial \varphi_i}{\partial \xi_j}$ равномерно непрерывны в $G$ (где $G$ — некоторая область, содержащая $\Omega$, $G \subset \Omega$).
+		\end{itemize}
+		\item Область $G$ измерима по Жордану (ИЖ).
+		\item $\bar{G}$ — компакт.
+		\item Граница $\partial G$ — кусочно-гладкая.
+		\item Функция $f(x) \in C^0(\bar{G^*})$, где $G^* = F(G)$.
+	\end{enumerate}
+	Тогда справедлива формула замены переменных:
+	$$ \int_{G^*} f(x) \, dx = \int_{G} f(\varphi_1(\xi), \dots, \varphi_n(\xi)) \, |J(\xi)| \, d\xi. $$
+\end{theorem}
+
+\begin{proof}
+	В $\mathbb{R}^n$:
+	1. Заметим, что $F(G) = G^*$ — компакт (как образ компакта $\bar{G}$ при непрерывном отображении).
+	2. Так как $m(\partial G^*) = 0$ (граница — кусочно-гладкая поверхность по свойствам отображения), то $G^*$ — измерима по Жордану.
+	3. Следовательно, оба интеграла $\int_{G^*} \dots$ и $\int_{G} \dots$ существуют как интегралы от функций, непрерывных на компакте.
+	
+	Так как $G \subset \Omega$ — открытое, то расстояние $\rho(\partial G, \partial \Omega) > \delta > 0$ (граница ограниченного множества — ограниченное множество).
+	
+	Разобьем область $G$ на конечное число квадратов $\Pi_i$ (со стороной $h < \delta$):
+	$$ G \approx \bigcup_{i=1}^N \Pi_i, \quad m(\Pi_i) = h^n. $$
+	Обозначим $T = \{G_i\}_{i=1}^P, P \le N$. Если $\Pi_i \subset G$, то полагаем $G_i = \Pi_i$. Если $\Pi_i \cap \partial G \ne \emptyset$, то $G_i = \Pi_i \cap G$.
+	
+	Отображение $F$ порождает разбиение области $G^*$: $T^* = \{G_i^*\}$, где $G_i^* = F(G_i)$.
+	
+	При написании интегральных сумм $\sigma_T$ и $\sigma_{T^*}$ можно учитывать только слагаемые, соответствующие целым квадратам $\Pi_i \subset G$, и их образам $\Pi_i^* = F(\Pi_i)$, так как вклад граничных областей (меры нуль) стремится к нулю.
+	
+	Так как $F$ — равномерно непрерывна, то при измельчении разбиения ($\lambda(T) \to 0$) мелкость разбиения образа тоже стремится к нулю ($\lambda(T^*) \to 0$).
+	
+	Рассмотрим интегральную сумму для левой части:
+	$$ \int_{G^*} f(x,y) \, dxdy = \lim_{h \to 0} \sum_{i=1}^m f(x_i, y_i) m(\Pi_i^*). $$
+	Здесь точки $(x_i, y_i) \in \Pi_i^*$ выбираются как образы точек $(\xi_i, \eta_i) \in \Pi_i$: $(x_i, y_i) = F(\xi_i, \eta_i)$.
+	
+	Рассмотрим интегральную сумму для правой части:
+	$$ \int_{G} f(\varphi(\xi,\eta), \psi(\xi,\eta)) |J(\xi,\eta)| \, d\xi d\eta = \lim_{h \to 0} \sum_{i=1}^m f(\varphi(\xi_i, \eta_i), \psi(\xi_i, \eta_i)) |J(\xi_i, \eta_i)| m(\Pi_i). $$
+	
+	Надо доказать, что разность этих сумм стремится к нулю при $h \to 0$.
+	$$ \left| \sum f(\dots) m(\Pi_i^*) - \sum f(\dots) |J| m(\Pi_i) \right| \le \sum |f(\dots)| \cdot \left| m(\Pi_i^*) - |J(\xi_i, \eta_i)| m(\Pi_i) \right|. $$
+	
+	Используем лемму о геометрическом смысле якобиана:
+	$$ \lim_{h \to 0} \frac{m(\Pi_i^*)}{m(\Pi_i)} = |J(\xi_i, \eta_i)| \implies |m(\Pi_i^*) - |J| m(\Pi_i)| = \alpha(h) m(\Pi_i), \text{ где } \alpha(h) \to 0. $$
+	Так как $f$ ограничена ($|f| < M$), то:
+	$$ \dots \le \sum M \cdot \alpha(h) m(\Pi_i) = M \alpha(h) \sum m(\Pi_i) \le M \alpha(h) m(G) \xrightarrow[h \to 0]{} 0. $$
+	
+	\textit{Замечание:} Если $F$ не взаимно-однозначное на множестве $E$ меры нуль ($m(E)=0$), то формула остается справедливой, так как интеграл по множеству меры нуль равен нулю.
+\end{proof}
+
+\subsection*{Координатные системы}
+
+\textbf{1. Полярные координаты (на плоскости):}
+$$ \begin{cases} x = r \cos \varphi \\ y = r \sin \varphi \end{cases}, \quad r \ge 0, \, 0 \le \varphi \le 2\pi. $$
+Якобиан отображения:
+$$ J = \det \begin{pmatrix} x'_r & x'_{\varphi} \\ y'_r & y'_{\varphi} \end{pmatrix} = \det \begin{pmatrix} \cos \varphi & -r \sin \varphi \\ \sin \varphi & r \cos \varphi \end{pmatrix} = r(\cos^2 \varphi + \sin^2 \varphi) = r. $$
+$$ \iint_D f(x,y) \, dxdy = \iint_{D^*} f(r \cos \varphi, r \sin \varphi) \, r \, dr d\varphi. $$
+
+\textbf{2. Цилиндрические координаты (в пространстве):}
+$$ \begin{cases} x = r \cos \varphi \\ y = r \sin \varphi \\ z = z \end{cases}, \quad 0 \le \varphi \le 2\pi, \, r \ge 0. $$
+Якобиан:
+$$ J = \det \begin{pmatrix} \cos \varphi & -r \sin \varphi & 0 \\ \sin \varphi & r \cos \varphi & 0 \\ 0 & 0 & 1 \end{pmatrix} = 1 \cdot r = r. $$
+$$ \iiint_{\Omega} f(x,y,z) \, dx dy dz = \iiint_{\Omega^*} f(r \cos \varphi, r \sin \varphi, z) \, r \, dr d\varphi dz. $$
+Взаимная однозначность нарушается только на оси $Oz$ ($r=0$), что является множеством меры нуль, поэтому формула верна.
+
+\textbf{3. Сферические координаты:}
+$$ \begin{cases} x = r \cos \psi \sin \theta \\ y = r \sin \psi \sin \theta \\ z = r \cos \theta \end{cases}, \quad r \ge 0, \, 0 \le \psi \le 2\pi, \, 0 \le \theta \le \pi. $$
+Якобиан:
+$$ J = -r^2 \sin \theta. $$
+Так как в формуле замены переменных стоит модуль якобиана: $|J| = r^2 \sin \theta$ (так как $\sin \theta \ge 0$ при $\theta \in [0, \pi]$).
+$$ \iiint_{\Omega} f(x,y,z) \, dx dy dz = \iiint_{\Omega^*} f(\dots) \, r^2 \sin \theta \, dr d\psi d\theta. $$

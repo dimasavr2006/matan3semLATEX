@@ -1,0 +1,116 @@
+\section{Формула Грина. Применение для вычисления площадей}
+
+\subsection{Основные определения}
+
+\begin{definition}
+	Область $\Omega \subset \mathbb{R}^2$ называется \textbf{односвязной}, если для любого простого контура $\gamma \subset \Omega$, область $\Omega_1$, ограниченная этим контуром, целиком содержится в $\Omega$ ($\Omega_1 \subset \Omega$).
+\end{definition}
+
+\begin{definition}
+	Говорят, что простой контур $\Gamma$ \textbf{ориентирован положительно}, если при обходе контура ограниченная им область остается \textbf{слева}.
+	Противоположно ориентированный контур обозначается $\Gamma^-$.
+\end{definition}
+
+\subsection{Формула Грина для односвязной области}
+
+\begin{theorem}
+	Пусть:
+	\begin{enumerate}
+		\item $P(x, y), Q(x, y) \in C^1(\bar{G})$, где $G$ — односвязная область.
+		\item $\Gamma = \partial G$ — простой кусочно-гладкий контур, ограничивающий $G$.
+	\end{enumerate}
+	Тогда справедлива формула:
+	$$ \oint_{\partial G} P dx + Q dy = \iint_G \left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right) dx dy, $$
+	где $\partial G$ — положительно ориентированная граница области $G$.
+\end{theorem}
+
+\begin{proof}
+	\textbf{I. Пусть $G$ — элементарная область относительно обеих координатных осей.}
+	Это означает, что существуют функции $\varphi(x), \psi(x), \alpha(y), \beta(y)$ (кусочно непрерывно-дифференцируемые и непрерывные) такие, что:
+	$$ \bar{G} = \{ (x, y) : a \le x \le b, \varphi(x) \le y \le \psi(x) \} = \{ (x, y) : c \le y \le d, \alpha(y) \le x \le \beta(y) \}. $$
+	
+	Рассмотрим интеграл от $-\frac{\partial P}{\partial y}$:
+	$$ -\iint_G \frac{\partial P}{\partial y} dx dy = -\int_a^b dx \int_{\varphi(x)}^{\psi(x)} \frac{\partial P}{\partial y} dy = -\int_a^b \left[ P(x, \psi(x)) - P(x, \varphi(x)) \right] dx = $$
+	$$ = \int_a^b P(x, \varphi(x)) dx - \int_a^b P(x, \psi(x)) dx. $$
+	
+	С другой стороны, рассмотрим криволинейный интеграл $\oint_{\partial G} P(x, y) dx$.
+	Граница состоит из нижней дуги ($y=\varphi(x)$), верхней дуги ($y=\psi(x)$) и вертикальных отрезков (на которых $dx=0$).
+	При положительной ориентации нижняя дуга проходится от $a$ к $b$, а верхняя — от $b$ к $a$.
+	$$ \oint_{\partial G} P dx = \int_{AB} P dx + \int_{CD} P dx = \int_a^b P(x, \varphi(x)) dx + \int_b^a P(x, \psi(x)) dx. $$
+	(Здесь учтено, что $\int_b^a = - \int_a^b$).
+	
+	Сравнивая выражения, получаем:
+	$$ \oint_{\partial G} P dx = -\iint_G \frac{\partial P}{\partial y} dx dy. $$
+	
+	Аналогично, рассматривая $G$ как элементарную относительно оси $Oy$, доказывается:
+	$$ \oint_{\partial G} Q dy = \iint_G \frac{\partial Q}{\partial x} dx dy. $$
+	Складывая эти равенства, получаем формулу Грина.
+	
+	\textbf{II. Обобщение на произвольную область.}
+	Область $G$ можно разбить кривой $\tilde{\Gamma}$ (кусочно-гладкой, простой) на две области $G_1$ и $G_2$, элементарные относительно обеих осей.
+	Применим формулу Грина к каждой области:
+	$$ \iint_{G_1} (\dots) = \oint_{\partial G_1} (P dx + Q dy), \quad \iint_{G_2} (\dots) = \oint_{\partial G_2} (P dx + Q dy). $$
+	Сумма двойных интегралов дает интеграл по $G$.
+	Сумма криволинейных интегралов: интеграл по общей границе $\tilde{\Gamma}$ берется дважды в противоположных направлениях и сокращается. Остается только интеграл по внешней границе $\partial G$.
+	
+	\textbf{III.} По индукции формула верна для любой области, которая при помощи конечного числа гладких перегородок разбивается на элементарные области.
+\end{proof}
+
+\subsection{Формула Грина для многосвязной области}
+
+Пусть $G$ — многосвязная область (например, двусвязная).
+Пусть $\Gamma_2$ — внешний контур, $\Gamma_1$ — внутренний контур.
+Ориентация:
+\begin{itemize}
+	\item Внешний контур ориентирован так, что область слева (против часовой стрелки).
+	\item Внутренний контур ориентирован так, что область слева (по часовой стрелке).
+\end{itemize}
+Граница $\partial G = \Gamma_1 \cup \Gamma_2$.
+
+\begin{theorem}
+	Для многосвязной области формула Грина имеет тот же вид:
+	$$ \iint_G \left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right) dx dy = \oint_{\partial G} P dx + Q dy, $$
+	где интеграл по границе понимается как сумма интегралов по всем компонентам границы ($\Gamma$ и $\gamma^-$).
+\end{theorem}
+
+\begin{proof}
+	Проведем гладкие перегородки (разрезы), превращающие многосвязную область в объединение односвязных.
+	Для каждой односвязной части применим формулу Грина.
+	При суммировании интегралы по разрезам берутся дважды в противоположных направлениях и взаимно уничтожаются.
+	Остаются только интегралы по границам исходной области.
+\end{proof}
+
+\subsection{Применение формулы Грина для вычисления площадей}
+
+Площадь области $G$ можно выразить через криволинейный интеграл по её границе $\partial G$.
+Так как $m(G) = \iint_G 1 \, dx dy$, подберем $P$ и $Q$ так, чтобы $\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = 1$.
+
+Возможные варианты:
+\begin{enumerate}
+	\item $Q=x, P=0 \Rightarrow m(G) = \oint_{\partial G} x dy$.
+	\item $Q=0, P=-y \Rightarrow m(G) = -\oint_{\partial G} y dx$.
+	\item $Q=\frac{1}{2}x, P=-\frac{1}{2}y \Rightarrow m(G) = \frac{1}{2} \oint_{\partial G} x dy - y dx$.
+\end{enumerate}
+
+\begin{example}[Вычислить площадь петли Декартова листа]
+	Уравнение: $x^3 + y^3 - 3axy = 0$.
+	Параметрическое задание петли:
+	$$ x = \frac{3at}{1+t^3}, \quad y = \frac{3at^2}{1+t^3}, \quad 0 \le t \le +\infty. $$
+	Используем формулу:
+	$$ m(G) = \frac{1}{2} \oint_{\Gamma} x dy - y dx. $$
+	Заметим полезное соотношение: $x dy - y dx = (x^2 + y^2) d(\arctg \frac{y}{x})$.
+	Однако здесь удобнее считать "в лоб" или заметить, что $y = tx$, тогда $d(\arctg t) = \dots$
+	
+	Подставим $x(t)$ и $y(t)$:
+	$$ x dy - y dx = \frac{3at}{1+t^3} d\left(\frac{3at^2}{1+t^3}\right) - \dots $$
+	
+	В записях приведен более изящный способ через соотношение:
+	$$ x dy - y dx = (x^2+y^2) d(\arctg \frac{y}{x}) \quad (\text{где } \frac{y}{x} = t). $$
+	$$ x^2+y^2 = \frac{9a^2 t^2}{(1+t^3)^2} + \frac{9a^2 t^4}{(1+t^3)^2} = \frac{9a^2 t^2 (1+t^2)}{(1+t^3)^2}. $$
+	$$ d(\arctg t) = \frac{1}{1+t^2} dt. $$
+	$$ x dy - y dx = \frac{9a^2 t^2 (1+t^2)}{(1+t^3)^2} \cdot \frac{1}{1+t^2} dt = \frac{9a^2 t^2}{(1+t^3)^2} dt. $$
+	Тогда площадь:
+	$$ m(G) = \frac{1}{2} \int_0^{+\infty} \frac{9a^2 t^2}{(1+t^3)^2} dt = \frac{9a^2}{2} \int_0^{+\infty} \frac{t^2 dt}{(1+t^3)^2}. $$
+	Сделаем замену $u = 1+t^3 \Rightarrow du = 3t^2 dt$:
+	$$ m(G) = \frac{9a^2}{2} \cdot \frac{1}{3} \int_1^{+\infty} \frac{du}{u^2} = \frac{3a^2}{2} \left[ -\frac{1}{u} \right]_1^{+\infty} = \frac{3a^2}{2} (0 - (-1)) = \frac{3a^2}{2}. $$
+\end{example}

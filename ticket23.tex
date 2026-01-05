@@ -1,0 +1,94 @@
+\section{Свойства множеств, измеримых по Жордану}
+
+% Основано на странице 33 рукописи
+
+\begin{property}
+	Если $\Omega_1, \Omega_2$ --- измеримые по Жордану множества, то $\Omega_1 \cap \Omega_2$, $\Omega_1 \cup \Omega_2$, $\Omega_1 \setminus \Omega_2$ --- также измеримые множества (ИЖ).
+\end{property}
+
+\begin{proof}
+	Пусть $\Omega_1, \Omega_2$ --- измеримые (ИЖ).
+	По критерию измеримости:
+	\begin{equation*}
+		\begin{cases}
+			\Omega_1 - \text{огран.} \\
+			\Omega_2 - \text{огран.} \\
+			m(\partial \Omega_1) = 0 \\
+			m(\partial \Omega_2) = 0
+		\end{cases}
+	\end{equation*}
+	Тогда $\Omega_1 \cup \Omega_2$ и $\Omega_1 \cap \Omega_2$ ограничены.
+	Граница объединения и пересечения удовлетворяет соотношениям:
+	\begin{equation*}
+		\partial(\Omega_1 \cap \Omega_2) \subset (\partial \Omega_1 \cup \partial \Omega_2),
+	\end{equation*}
+	\begin{equation*}
+		\partial(\Omega_1 \cup \Omega_2) \subset (\partial \Omega_1 \cup \partial \Omega_2),
+	\end{equation*}
+	\begin{equation*}
+		\partial(\Omega_1 \setminus \Omega_2) \subset (\partial \Omega_1 \cup \partial \Omega_2).
+	\end{equation*}
+	Так как мера объединения множеств меры нуль равна нулю:
+	\begin{equation*}
+		m(\partial \Omega_1 \cup \partial \Omega_2) \le m(\partial \Omega_1) + m(\partial \Omega_2) = 0,
+	\end{equation*}
+	то меры границ полученных множеств равны нулю.
+	Следовательно, по критерию, $\Omega_1 \cap \Omega_2$, $\Omega_1 \cup \Omega_2$, $\Omega_1 \setminus \Omega_2$ --- измеримые по Жордану.
+\end{proof}
+
+\begin{property}[Аддитивность меры]
+	Пусть $\Omega_i, i=\overline{1,n}$ --- измеримые множества (ИЖ).
+	\begin{enumerate}
+		\item $\bigcup_{i=1}^n \Omega_i$ --- ИЖ, и $m(\bigcup \Omega_i) \le \sum_{i=1}^n m(\Omega_i)$.
+		\item Если $\Omega_j \cap \Omega_k = \emptyset$ при $j \neq k$, то $m(\bigcup_{i=1}^n \Omega_i) = \sum_{i=1}^n m(\Omega_i)$.
+	\end{enumerate}
+\end{property}
+
+\begin{proof}
+	Проведем доказательство для $n=2$.
+	Пусть $\Omega_1, \Omega_2$ --- ИЖ.
+	$\Rightarrow \forall \varepsilon > 0 \ \exists A_1, B_1, A_2, B_2$ (КМ --- клеточные множества):
+	\begin{equation*}
+		\begin{cases}
+			A_1 \subset \Omega_1 \subset B_1, \quad m(B_1) - m(A_1) < \varepsilon \\
+			A_2 \subset \Omega_2 \subset B_2, \quad m(B_2) - m(A_2) < \varepsilon
+		\end{cases}
+	\end{equation*}
+	
+	Заметим, что:
+	\begin{equation*}
+		m(A_1) \le \inf m(B_1) \le m(\Omega_1) \le \sup m(A_1) \le m(B_1).
+	\end{equation*}
+	Аналогично для $\Omega_2$.
+	
+	Для объединения:
+	\begin{equation*}
+		B_1 \cup B_2 \text{ --- КМ}.
+	\end{equation*}
+	\begin{equation*}
+		(\Omega_1 \cup \Omega_2) \subset (B_1 \cup B_2) \Rightarrow m(\Omega_1 \cup \Omega_2) \le m(B_1 \cup B_2) \le m(B_1) + m(B_2) < m(\Omega_1) + m(\Omega_2) + 2\varepsilon.
+	\end{equation*}
+	
+	Пусть теперь $\Omega_1 \cap \Omega_2 = \emptyset$.
+	Тогда $A_1 \cap A_2 = \emptyset$ (так как $A_1 \subset \Omega_1, A_2 \subset \Omega_2$).
+	Следовательно:
+	\begin{equation*}
+		m(A_1 \cup A_2) = m(A_1) + m(A_2) > m(\Omega_1) + m(\Omega_2) - 2\varepsilon.
+	\end{equation*}
+	
+	Так как $A_1 \cup A_2 \subset (\Omega_1 \cup \Omega_2)$, то:
+	\begin{equation*}
+		m(\Omega_1 \cup \Omega_2) \ge m(A_1 \cup A_2) > m(\Omega_1) + m(\Omega_2) - 2\varepsilon.
+	\end{equation*}
+	
+	Из двух неравенств (с учетом произвольности $\varepsilon$):
+	\begin{equation*}
+		m(\Omega_1 \cup \Omega_2) = m(\Omega_1) + m(\Omega_2).
+	\end{equation*}
+	
+	По индукции доказательство распространяется на любое $\forall n \in \mathbb{N}$.
+\end{proof}
+
+\begin{property}[NB]
+	Равенство $m(\bigcup_{i=1}^N \Omega_i) = \sum_{i=1}^N m(\Omega_i)$ выражает свойство \textit{конечной аддитивности} меры Жордана.
+\end{property}

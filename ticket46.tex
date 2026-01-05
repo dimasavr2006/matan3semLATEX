@@ -1,0 +1,89 @@
+\section{Дивергенция векторного поля. Инвариантное определение дивергенции векторного поля. Необходимое условие соленоидальности векторного поля. Критерий соленоидальности векторного поля}
+
+\subsection{Определение дивергенции (в координатах)}
+
+Пусть в области $\Omega \subset \mathbb{R}^3$ задано векторное поле $\vec{a}(M) = \{ P(x,y,z), Q(x,y,z), R(x,y,z) \}$, где $P, Q, R \in C^1(\Omega)$.
+
+\begin{definition}
+	\textbf{Дивергенцией} (расходимостью) векторного поля $\vec{a}$ называется скалярная функция:
+	\[
+	\text{div} \vec{a} = (\nabla, \vec{a}) = \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z}.
+	\]
+\end{definition}
+
+\textit{Замечание:} Значение $\text{div} \vec{a}$ не зависит от выбора декартовой системы координат (инвариант).
+
+\subsection{Инвариантное определение дивергенции}
+
+Пусть $\vec{a}(M) \in C^1(G)$. Пусть $S_\varepsilon(M)$ — шар с центром в точке $M$ радиуса $\varepsilon$, а $\partial S_\varepsilon(M)$ — его граница (сфера), ориентированная внешней нормалью $\vec{n}$.
+Обозначим $m(S_\varepsilon(M))$ — меру (объем) шара.
+
+По теореме Остроградского-Гаусса (для малого шара):
+\[
+\iint_{\partial S_\varepsilon(M)} (\vec{a}, \vec{n}) \, dS = \iiint_{S_\varepsilon(M)} \text{div} \vec{a} \, dV.
+\]
+Применим теорему о среднем для тройного интеграла:
+\[
+\iiint_{S_\varepsilon(M)} \text{div} \vec{a} \, dV = \text{div} \vec{a}(M') \cdot m(S_\varepsilon(M)), \quad \text{где } M' \in S_\varepsilon(M).
+\]
+Отсюда:
+\[
+\text{div} \vec{a}(M') = \frac{\iint_{\partial S_\varepsilon(M)} (\vec{a}, \vec{n}) \, dS}{m(S_\varepsilon(M))}.
+\]
+Переходя к пределу при $\varepsilon \to 0$ (тогда $M' \to M$):
+
+\begin{definition}[Инвариантное определение]
+	\[
+	\text{div} \vec{a}(M) = \lim_{\varepsilon \to 0} \frac{\iint_{\partial S_\varepsilon(M)} (\vec{a}, \vec{n}) \, dS}{m(S_\varepsilon(M))}.
+	\]
+\end{definition}
+
+\textit{Физический смысл:} Дивергенция — это плотность потока векторного поля (плотность источников или стоков) в данной точке. Так как поток и объем не зависят от выбора системы координат, то и дивергенция не зависит от выбора СК.
+
+\subsection{Соленоидальное поле}
+
+\begin{definition}
+	Векторное поле $\vec{a} \in C^1(G)$ называется \textbf{соленоидальным} (или трубчатым), если поток вектора $\vec{a}$ через любую кусочно-гладкую замкнутую поверхность $\Sigma \subset G$, являющуюся границей некоторой ограниченной области $\Omega \subset G$ (обычно объемно-односвязной), равен нулю:
+	\[
+	\Pi = \iint_{\Sigma} (\vec{a}, \vec{n}) \, dS = 0.
+	\]
+\end{definition}
+
+\subsection{Критерий соленоидальности}
+
+Для формулировки критерия необходимо понятие объемно-односвязной области (ООО).
+\textit{Напоминание (стр. 68):} Область $G$ называется объемно-односвязной, если для любой замкнутой поверхности $\Sigma \subset G$ ограниченная ею область $\Omega$ целиком принадлежит $G$ ($\Omega \subset G$).
+
+\begin{theorem}
+	Для того чтобы непрерывно дифференцируемое поле $\vec{a}$ в области $G$ было соленоидальным:
+	\begin{enumerate}
+		\item \textbf{Необходимо}, чтобы $\text{div} \vec{a} = 0$ всюду в $G$.
+		\item \textbf{Достаточно}, если $G$ — объемно-односвязная область (ООО), чтобы $\text{div} \vec{a} = 0$ в $G$.
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	\textbf{Необходимость ($\Rightarrow$):}
+	Пусть поле $\vec{a}$ соленоидально. Тогда для любой замкнутой поверхности $\Sigma = \partial S_\varepsilon(M)$ (сфера малого радиуса), ограничивающей шар $\Omega \subset G$:
+	\[
+	\Pi = \iint_{\Sigma} (\vec{a}, \vec{n}) \, dS = 0.
+	\]
+	Используя инвариантное определение дивергенции:
+	\[
+	\text{div} \vec{a}(M) = \lim_{\varepsilon \to 0} \frac{\iint_{\Sigma} (\vec{a}, \vec{n}) \, dS}{m(\Omega)} = \lim_{\varepsilon \to 0} \frac{0}{m(\Omega)} = 0.
+	\]
+	Следовательно, $\text{div} \vec{a} = 0$ в любой точке $M \in G$.
+	
+	\textbf{Достаточность ($\Leftarrow$):}
+	Пусть $G$ — ООО и $\text{div} \vec{a} = 0$ всюду в $G$.
+	Возьмем произвольную замкнутую поверхность $\Sigma \subset G$. Так как $G$ — ООО, то область $\Omega$, ограниченная поверхностью $\Sigma$, целиком лежит в $G$ ($\Omega \subset G$).
+	Применим формулу Остроградского-Гаусса:
+	\[
+	\Pi = \iint_{\Sigma} (\vec{a}, \vec{n}) \, dS = \iiint_{\Omega} \text{div} \vec{a} \, dV.
+	\]
+	Так как по условию $\text{div} \vec{a} = 0$ в $G$ (а значит и в $\Omega$), то:
+	\[
+	\Pi = \iiint_{\Omega} 0 \, dV = 0.
+	\]
+	Поток через любую замкнутую поверхность равен нулю $\implies$ поле соленоидальное.
+\end{proof}

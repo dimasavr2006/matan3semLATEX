@@ -1,0 +1,69 @@
+\section{Множества, измеримые по Жордану. Мера множества, измеримого по Жордану. Корректность определения}
+
+% Основано на странице 31 рукописи
+
+\begin{definition}
+	Множество $\Omega \subset \mathbb{R}^n$ называется \textit{измеримым по Жордану}, если $\forall \varepsilon > 0$ существуют клеточные множества $A$ и $B$ такие, что:
+	\begin{equation*}
+		\begin{cases}
+			A \subset \Omega \subset B \\
+			m(B) - m(A) < \varepsilon
+		\end{cases}
+	\end{equation*}
+\end{definition}
+
+\begin{definition}
+	Пусть $\Omega$ --- измеримое по Жордану множество. Тогда \textit{мерой} $\Omega$ называется число $m(\Omega)$ такое, что:
+	\begin{equation*}
+		\forall A, B - \text{КМ (клеточные множества)} : A \subset \Omega \subset B \Rightarrow m(A) \le m(\Omega) \le m(B).
+	\end{equation*}
+\end{definition}
+
+\begin{lemma}[Корректность определения меры]
+	Определение меры измеримого по Жордану множества корректно: число $m(\Omega)$ существует и единственно ($\exists!$), причем:
+	\begin{equation*}
+		m(\Omega) = \sup_{A \subset \Omega} m(A) = \inf_{B \supset \Omega} m(B).
+	\end{equation*}
+\end{lemma}
+
+\begin{proof}
+	Доказательство состоит из двух частей: существования и единственности.
+	
+	1. \textbf{Существование.}
+	Пусть $A, B$ --- клеточные множества такие, что $A \subset \Omega \subset B$.
+	Тогда $A \subset B \Rightarrow m(A) \le m(B)$ (по свойству меры клеточных множеств).
+	
+	Множество значений $\{m(A)\}$ (где $A \subset \Omega$) ограничено сверху любым $m(B)$, а множество $\{m(B)\}$ (где $B \supset \Omega$) ограничено снизу любым $m(A)$. Следовательно, существуют $\sup m(A)$ и $\inf m(B)$.
+	
+	Так как $\forall A \subset \Omega, \forall B \supset \Omega$ выполнено $m(A) \le m(B)$, то:
+	\begin{equation*}
+		\sup_{A \subset \Omega} m(A) \le \inf_{B \supset \Omega} m(B).
+	\end{equation*}
+	По определению измеримости (для любого $\varepsilon$ разность мала), эти величины совпадают. В качестве $m(\Omega)$ можно взять число:
+	\begin{equation*}
+		m(\Omega) = \gamma \implies \exists \bullet \quad (\text{первая часть доказана}).
+	\end{equation*}
+	
+	2. \textbf{Единственность (!).}
+	Докажем от противного. Пусть существуют два числа $\alpha, \beta \in \mathbb{R}_+$ ($\alpha \le \beta$) такие, что для любых клеточных множеств $A, B$ ($KM$):
+	\begin{equation*}
+		A \subset \Omega \subset B \Rightarrow m(A) \le \alpha \le \beta \le m(B). \quad (*)
+	\end{equation*}
+	
+	Так как $\Omega$ --- измеримое по Жордану, то $\forall \varepsilon > 0$ существуют $A_\varepsilon, B_\varepsilon$ такие, что:
+	\begin{equation*}
+		\begin{cases}
+			A_\varepsilon \subset \Omega \subset B_\varepsilon \\
+			m(B_\varepsilon) - m(A_\varepsilon) < \varepsilon
+		\end{cases} \quad (**)
+	\end{equation*}
+	
+	Из $(*)$ и $(**)$ следует:
+	\begin{equation*}
+		0 \le \beta - \alpha \le m(B_\varepsilon) - m(A_\varepsilon) < \varepsilon.
+	\end{equation*}
+	
+	Так как неравенство выполняется для любого $\forall \varepsilon$, то $\alpha = \beta$. Получили противоречие с предположением о различии чисел (если предполагалось $\alpha < \beta$).
+	
+	Следовательно, число единственно.
+\end{proof}

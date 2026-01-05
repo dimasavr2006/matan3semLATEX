@@ -1,0 +1,96 @@
+\section{Понятие фундаментальной последовательности. Полнота и компакты}
+
+\subsection{Фундаментальные последовательности}
+
+\begin{definition}
+	Последовательность $\{ x^{(k)} \} \subset \mathbb{R}^n$ называется \textbf{фундаментальной}, если
+	$$ \forall \varepsilon > 0 \quad \exists N_\varepsilon(\varepsilon) \in \mathbb{N} : \forall k > N_\varepsilon \text{ и } \forall m > N_\varepsilon \Rightarrow \rho(x^{(k)}, x^{(m)}) < \varepsilon. $$
+\end{definition}
+
+\begin{lemma}
+	Если $\{ x^{(k)} \} \in \mathbb{R}^n$ сходится, то она фундаментальна.
+\end{lemma}
+
+\begin{proof}
+	Пусть $\lim_{k \to \infty} x^{(k)} = a$.
+	$$ \Rightarrow \lim_{k \to \infty} \rho(x^{(k)}, a) = 0 \Rightarrow \forall \varepsilon > 0 \quad \exists N_\varepsilon \in \mathbb{N} : \forall k, m > N_\varepsilon \Rightarrow \begin{cases} \rho(x^{(k)}, a) < \frac{\varepsilon}{2} \\ \rho(x^{(m)}, a) < \frac{\varepsilon}{2} \end{cases} $$
+	Используем неравенство треугольника ($\mathcal{A}_3$):
+	$$ \rho(x^{(k)}, x^{(m)}) \le \rho(x^{(k)}, a) + \rho(a, x^{(m)}) < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon. $$
+	Следовательно, $\{ x^{(k)} \}$ — фундаментальна.
+\end{proof}
+
+\textbf{NB:} Обратное утверждение для произвольного метрического пространства неверно.
+
+\begin{definition}
+	Метрическое пространство называется \textbf{полным}, если любая фундаментальная последовательность его точек является сходящейся.
+\end{definition}
+
+\begin{example}
+	$(\mathbb{R}, \rho)$ — полное пространство (согласно критерию Коши).
+\end{example}
+
+\begin{theorem}
+	Пространство $(\mathbb{R}^n, \rho)$ — полное.
+\end{theorem}
+
+\begin{proof}
+	Пусть $\{ x^{(k)} \}$ — фундаментальная последовательность.
+	Достаточно доказать, что $\{ x_i^{(k)} \}$ — фундаментальная числовая последовательность для каждого $i=\overline{1,n}$.
+	
+	Так как $\{ x^{(k)} \}$ фундаментальна, то $\forall \varepsilon > 0 \, \exists N_\varepsilon : \forall k, m > N_\varepsilon \Rightarrow \rho(x^{(k)}, x^{(m)}) < \varepsilon$.
+	Оценим разность координат:
+	$$ |x_i^{(k)} - x_i^{(m)}| \le \rho(x^{(k)}, x^{(m)}) < \varepsilon. $$
+	Следовательно, для любого $i=\overline{1,n}$ числовая последовательность $\{ x_i^{(k)} \}$ — фундаментальна.
+	Так как $\mathbb{R}$ — полное пространство (по лемме 3 / критерию Коши), то $\{ x_i^{(k)} \}$ сходится.
+	
+	Обозначим пределы $\lim_{k \to \infty} x_i^{(k)} = a_i$. Тогда вектор $x^{(k)}$ сходится к $a = (a_1, \dots, a_n)$ (по покоординатному критерию сходимости).
+	Значит, $(\mathbb{R}^n, \rho)$ — полное.
+\end{proof}
+
+\textbf{NB:} Лемма 4 + Теорема 5 представляют собой аналог теоремы Коши (критерия сходимости) для $\mathbb{R}^n$.
+
+\subsection{Компакты}
+
+\begin{definition}
+	Множество $K \subset \mathbb{R}^n$ называется \textbf{компактом}, если из любой последовательности $\{ x^{(k)} \} \subset K$ можно выделить подпоследовательность, которая сходится к точке, принадлежащей $K$.
+\end{definition}
+
+\begin{example}
+	В $\mathbb{R}$: $[a, b]$ — компакт. $[a, b)$ — не компакт.
+\end{example}
+
+\begin{theorem}[Больцано-Вейерштрасса]
+	Из любой ограниченной последовательности точек можно выделить сходящуюся подпоследовательность точек.
+\end{theorem}
+
+\begin{proof}
+	(Для $\mathbb{R}^n$ — аналогично случаю $\mathbb{R}$).
+	Пусть $x^{(k)} = (x_1^{(k)}, x_2^{(k)})$ (для $n=2$) — ограничена.
+	$\Rightarrow \{ x_1^{(k)} \}$ — ограничена $\Rightarrow$ существует подпоследовательность $\{ x_1^{(k_m)} \}$, которая сходится.
+	
+	Рассмотрим соответствующие вторые координаты $\{ x_2^{(k_m)} \}$. Эта последовательность тоже ограничена.
+	$\Rightarrow$ Из нее можно выделить подпоследовательность $\{ x_2^{(k_{m_l})} \}$, которая сходится.
+	
+	Тогда подпоследовательность векторов $x^{(k_{m_l})} = (x_1^{(k_{m_l})}, x_2^{(k_{m_l})})$ сходится (по лемме о покоординатной сходимости).
+\end{proof}
+
+\begin{definition}
+	Множество $K \subset \mathbb{R}^n$ называется \textbf{компактом}, если оно \textbf{ограничено} и \textbf{замкнуто} в $(\mathbb{R}^n, \rho)$.
+\end{definition}
+
+\subsection{Геометрические объекты в $\mathbb{R}^n$}
+
+\begin{definition}
+	\textbf{Прямой} $P$, проходищей через точки $a \in \mathbb{R}^n$ и $b \in \mathbb{R}^n$, называется множество:
+	$$ P = \{ x \in \mathbb{R}^n : x_i = a_i t + b_i (1-t), \quad t \in \mathbb{R} \}. $$
+\end{definition}
+
+\begin{definition}
+	\textbf{Лучом} $L$ с вершиной в точке $a \in \mathbb{R}^n$ в направлении $l = (l_1, \dots, l_n) \in \mathbb{R}^n$ ($\sum l_i^2 = 1$) называется множество:
+	$$ L = \{ x \in \mathbb{R}^n : x_i = a_i + l_i t, \quad t \ge 0, i=\overline{1,n} \}. $$
+\end{definition}
+
+\begin{definition}
+	\textbf{Отрезком} в $\mathbb{R}^n$ называется множество (соединяющее точки $a$ и $b$):
+	$$ [a, b] = \{ x \in \mathbb{R}^n : x_i = a_i t + b_i (1-t), \quad 0 \le t \le 1 \}. $$
+\end{definition}

@@ -1,0 +1,122 @@
+\section{Клеточное множество в n-мерном координатном пространстве. Свойства клеточных множеств}
+
+\subsection{Основные определения}
+
+\begin{definition}
+	Множества $A$ и $B$ называются \textbf{непересекающимися}, если $A \cap B = \emptyset$.
+\end{definition}
+
+\begin{definition}
+	Множества $A_1, \dots, A_n$ называются \textbf{попарно непересекающимися}, если $A_i \cap A_j = \emptyset$ при $i \neq j$.
+\end{definition}
+
+\begin{definition}
+	Совокупность множеств $\{A_1, \dots, A_n\}$ называется \textbf{разбиением} множества $A$, если:
+	\begin{enumerate}
+		\item $A = \bigcup_{i=1}^n A_i$;
+		\item $A_i \cap A_j = \emptyset$ для любых $i, j = \overline{1,n}, i \neq j$.
+	\end{enumerate}
+\end{definition}
+
+\begin{definition}
+	Множество $\Pi = \{ (x_1, \dots, x_n) : a_i \le x_i \le b_i, i=\overline{1,n} \}$ называется \textbf{клеткой} в $\mathbb{R}^n$.
+	
+	\textit{Замечание:} Пустое множество является клеткой по определению.
+	
+	\textit{Примеры:}
+	\begin{itemize}
+		\item В $\mathbb{R}^1$: $[a,b]$ — отрезок.
+		\item В $\mathbb{R}^2$: прямоугольник со сторонами, параллельными осям координат.
+		\item В $\mathbb{R}^3$: прямоугольный параллелепипед.
+	\end{itemize}
+\end{definition}
+
+\begin{definition}
+	Множество $A \subset \mathbb{R}^n$ называется \textbf{клеточным}, если оно является объединением конечного числа попарно непересекающихся клеток:
+	\[
+	A = \bigcup_{i=1}^k \Pi_i, \quad \text{где } \Pi_i \cap \Pi_j = \emptyset \text{ при } i \neq j.
+	\]
+\end{definition}
+
+\subsection{Свойства клеточных множеств}
+
+\begin{property}
+	Пересечение двух клеток есть клетка (или пустое множество).
+	\[
+	\Pi_1, \Pi_2 \text{ — клетки} \implies \Pi_1 \cap \Pi_2 \text{ — клетка.}
+	\]
+\end{property}
+\begin{proof}
+	Пусть $\Pi_1 = \{ a_i \le x_i \le b_i \}$, $\Pi_2 = \{ c_i \le x_i \le d_i \}$.
+	Пересечение определяется системой неравенств:
+	\[
+	\max(a_i, c_i) \le x_i \le \min(b_i, d_i).
+	\]
+	Это снова определяет клетку (возможно, вырожденную или пустую, если $\max > \min$).
+\end{proof}
+
+\begin{property}
+	Пересечение конечного числа клеточных множеств есть клеточное множество.
+	\[
+	K_1, K_2 \text{ — клеточные} \implies K_1 \cap K_2 \text{ — клеточное.}
+	\]
+\end{property}
+\begin{proof}
+	Пусть $K_1 = \bigcup_{i} \Pi_i$ — разбиение $K_1$, $K_2 = \bigcup_{j} \Pi'_j$ — разбиение $K_2$.
+	Тогда:
+	\[
+	K_1 \cap K_2 = \left( \bigcup_i \Pi_i \right) \cap \left( \bigcup_j \Pi'_j \right) = \bigcup_{i,j} (\Pi_i \cap \Pi'_j).
+	\]
+	По свойству 1, каждое $\Pi_{ij} = \Pi_i \cap \Pi'_j$ является клеткой.
+	Так как исходные клетки в разбиениях не пересекались, то и $\{\Pi_{ij}\}$ попарно не пересекаются.
+	Следовательно, $K_1 \cap K_2$ — объединение непересекающихся клеток.
+\end{proof}
+
+\begin{property}
+	Разность клетки и клетки есть клеточное множество.
+	\[
+	\Pi_1, \Pi_2 \text{ — клетки} \implies \Pi_1 \setminus \Pi_2 \text{ — клеточное множество.}
+	\]
+\end{property}
+\begin{proof}
+	Рассмотрим $\Pi = \Pi_1 \cap \Pi_2$. Тогда $\Pi_1 \setminus \Pi_2 = \Pi_1 \setminus \Pi$.
+	В $\mathbb{R}^2$: удалив из прямоугольника $\Pi_1$ прямоугольник $\Pi$, мы можем провести через вершины $\Pi$ прямые, параллельные сторонам $\Pi_1$, что разобьет оставшуюся часть $\Pi_1 \setminus \Pi$ на конечное число прямоугольников (клеток).
+	Аналогично в $\mathbb{R}^n$ гиперплоскости, проходящие через грани $\Pi$, разбивают $\Pi_1 \setminus \Pi$ на конечное число клеток.
+\end{proof}
+
+\begin{property}
+	Разность клеточных множеств есть клеточное множество.
+	\[
+	A, B \text{ — клеточные} \implies A \setminus B \text{ — клеточное.}
+	\]
+\end{property}
+\begin{proof}
+	Пусть $\{\Pi_1, \dots, \Pi_k\}$ — разбиение $A$. Пусть $Q$ — некоторая клетка.
+	Тогда $\Pi_i \setminus Q$ — клеточное множество (по св-ву 3).
+	$A \setminus Q = \bigcup (\Pi_i \setminus Q)$ — объединение клеточных множеств, которое можно переразбить на непересекающиеся клетки.
+	
+	Пусть теперь $B = \bigcup_{j=1}^m Q_j$ — разбиение $B$.
+	\[
+	A \setminus B = ( \dots ((A \setminus Q_1) \setminus Q_2) \dots ) \setminus Q_m.
+	\]
+	Так как на каждом шаге вычитается клетка из клеточного множества, результат остается клеточным множеством.
+\end{proof}
+
+\begin{property}
+	Объединение клеточных множеств есть клеточное множество.
+	\[
+	A, B \text{ — клеточные} \implies A \cup B \text{ — клеточное.}
+	\]
+\end{property}
+\begin{proof}
+	Представим объединение как объединение непересекающихся частей:
+	\[
+	A \cup B = (A \setminus B) \cup (B \setminus A) \cup (A \cap B).
+	\]
+	\begin{itemize}
+		\item $A \setminus B$ — клеточное (св-во 4).
+		\item $B \setminus A$ — клеточное (св-во 4).
+		\item $A \cap B$ — клеточное (св-во 2).
+	\end{itemize}
+	Все три множества попарно не пересекаются (это теоретико-множественное тождество). Объединение конечного числа непересекающихся клеточных множеств есть клеточное множество (просто объединяем их наборы клеток).
+\end{proof}

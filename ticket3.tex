@@ -1,0 +1,74 @@
+\section{Последовательности точек в метрическом пространстве}
+
+\begin{definition}
+	\textbf{Последовательностью точек} в метрическом пространстве $(\mathbb{R}^n, \rho)$ называют отображение:
+	$$ \{ x^{(k)} \} : \mathbb{N} \to \mathbb{R}^n, \quad k \in \mathbb{N}. $$
+\end{definition}
+
+\begin{example}
+	В $\mathbb{R}^3$: $\{ x^{(k)} \} = \{ \frac{1}{k}, \left(1+\frac{1}{k}\right)^k, \sum_{i=1}^k \frac{1}{i^2} \}$.
+\end{example}
+
+\begin{definition}
+	Последовательность точек $\{ x^{(k)} \}$ называется \textbf{сходящейся} к точке $a \in \mathbb{R}^n$ в $(\mathbb{R}^n, \rho)$, если
+	$$ \lim_{k \to \infty} \rho(x^{(k)}, a) = 0. $$
+	То есть:
+	$$ \lim_{k \to \infty} x^{(k)} = a \iff \lim_{k \to \infty} \rho(x^{(k)}, a) = 0. $$
+\end{definition}
+
+\begin{definition}
+	Последовательность точек в $(\mathbb{R}^n, \rho)$ называется \textbf{ограниченной}, если
+	$$ \exists C \in \mathbb{R}_+, \exists a \in \mathbb{R}^n : \forall k \in \mathbb{N} \Rightarrow \rho(x^{(k)}, a) \le C. $$
+\end{definition}
+
+\subsection{Свойства сходящихся последовательностей}
+
+\begin{lemma}[Об ограниченности сходящейся последовательности]
+	Если $\{ x^{(k)} \}$ сходится, то $\{ x^{(k)} \}$ — ограничена.
+\end{lemma}
+
+\begin{proof}
+	Пусть $\{ x^{(k)} \}$ сходится к точке $a$.
+	$$ \Rightarrow \lim_{k \to \infty} \rho(x^{(k)}, a) = 0. $$
+	Следовательно, числовая последовательность $\{ \rho(x^{(k)}, a) \}$ является ограниченной.
+	$$ \Rightarrow \exists C > 0, C \in \mathbb{R} : \forall k \in \mathbb{N} \Rightarrow \rho(x^{(k)}, a) \le C. $$
+	Это и означает, по определению, что $\{ x^{(k)} \}$ ограничена.
+\end{proof}
+
+\begin{lemma}[О единственности предела]
+	Если $\{ x^{(k)} \}$ сходится, то ее предел единственный.
+\end{lemma}
+
+\begin{proof}
+	Пусть $\lim_{k \to \infty} x^{(k)} = a$. Предположим, что есть второй предел $b$. Докажем, что $a=b$, то есть $\rho(a,b)=0$.
+	По определению предела:
+	$$ \lim_{k \to \infty} \rho(x^{(k)}, b) = 0 \quad \text{и} \quad \lim_{k \to \infty} \rho(x^{(k)}, a) = 0. $$
+	Используем неравенство треугольника (аксиома метрики $\mathcal{A}_3$):
+	$$ 0 \le \rho(a,b) \le \rho(x^{(k)}, a) + \rho(x^{(k)}, b). $$
+	Переходя к пределу при $k \to \infty$:
+	$$ \rho(x^{(k)}, a) + \rho(x^{(k)}, b) \to 0. $$
+	Следовательно:
+	$$ \lim_{k \to \infty} \rho(a,b) = \rho(a,b) = 0 \Rightarrow a = b. $$
+\end{proof}
+
+\begin{lemma}[Критерий сходимости, покоординатная сходимость]
+	$$ \lim_{k \to \infty} x^{(k)} = a, \text{ где } x^{(k)} = (x_1^{(k)}, x_2^{(k)}, \dots, x_n^{(k)}), \ a = (a_1, a_2, \dots, a_n) $$
+	$$ \Longleftrightarrow \lim_{k \to \infty} x_i^{(k)} = a_i, \quad i = \overline{1,n}. $$
+\end{lemma}
+
+\begin{proof}
+	\textbf{Необходимость ($\Rightarrow$)}
+	Пусть $\lim_{k \to \infty} x^{(k)} = a \xrightarrow{def} \lim_{k \to \infty} \rho(x^{(k)}, a) = 0$.
+	Оценим модуль разности координат:
+	$$ 0 \le |x_i^{(k)} - a_i| \le \sqrt{\sum_{j=1}^n (x_j^{(k)} - a_j)^2} = \rho(x^{(k)}, a). $$
+	Так как $\rho(x^{(k)}, a) \xrightarrow{k \to \infty} 0$, то по теореме о зажатой последовательности:
+	$$ \lim_{k \to \infty} |x_i^{(k)} - a_i| = 0 \Rightarrow \lim_{k \to \infty} x_i^{(k)} = a_i, \quad \forall i = \overline{1,n}. $$
+	
+	\textbf{Достаточность ($\Leftarrow$)}
+	Пусть $\lim_{k \to \infty} x_i^{(k)} = a_i$ для всех $i = \overline{1,n}$.
+	Рассмотрим $\rho(x^{(k)}, a)$.
+	$$ \lim_{k \to \infty} (x_i^{(k)} - a_i) = 0 \Rightarrow \lim_{k \to \infty} |x_i^{(k)} - a_i| = 0. $$
+	Тогда:
+	$$ \rho(x^{(k)}, a) = \sqrt{\sum_{j=1}^n |x_j^{(k)} - a_j|^2} \xrightarrow{k \to \infty} 0 \Rightarrow \lim_{k \to \infty} \rho(x^{(k)}, a) = 0. $$
+	Следовательно, $\lim_{k \to \infty} x^{(k)} = a$.
+\end{proof}

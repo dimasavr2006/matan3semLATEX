@@ -1,0 +1,75 @@
+\section{Дифференцируемость сложной функции нескольких переменных}
+
+\begin{theorem}
+	Пусть:
+	\begin{enumerate}
+		\item Функции $\varphi_1(x), \varphi_2(x), \dots, \varphi_m(x)$ дифференцируемы в точке $x^0 \in \mathbb{R}^n$:
+		$$ \varphi_j(x) \in \mathcal{D}^1(x^0), \quad j=\overline{1,m}. $$
+		\item Функция $f(y) = f(y_1, y_2, \dots, y_m)$ дифференцируема в точке $y^0 \in \mathbb{R}^m$, где
+		$$ y^0 = (\varphi_1(x^0), \varphi_2(x^0), \dots, \varphi_m(x^0)). $$
+		Обозначение: $f(y) \in \mathcal{D}^1(y^0)$.
+	\end{enumerate}
+	Тогда сложная функция $\Phi(x) = f(\varphi_1(x), \dots, \varphi_m(x))$ дифференцируема в точке $x^0$:
+	$$ \Phi(x) \in \mathcal{D}^1(x^0). $$
+	
+	При этом выполняется равенство для частных производных:
+	$$ \frac{\partial \Phi}{\partial x_i}(x^0) = \sum_{j=1}^m \frac{\partial f}{\partial y_j}(y^0) \frac{\partial \varphi_j}{\partial x_i}(x^0), \quad i=\overline{1,n}. $$
+\end{theorem}
+
+\begin{proof}
+	Запишем приращение сложной функции:
+	$$ \Phi(x) - \Phi(x^0) = f(\varphi_1(x), \dots, \varphi_m(x)) - f(\varphi_1(x^0), \dots, \varphi_m(x^0)). $$
+	
+	Так как $f(y) \in \mathcal{D}^1(y^0)$, то приращение функции $f$ можно представить в виде:
+	$$ \Delta f = f(y) - f(y^0) = \sum_{j=1}^m \frac{\partial f}{\partial y_j}(y^0) \Delta y_j + o(\rho(y, y^0)), \quad \text{при } y \to y^0. $$
+	Здесь $\Delta y_j = \varphi_j(x) - \varphi_j(x^0)$.
+	
+	Так как $\varphi_j(x) \in \mathcal{D}^1(x^0)$, то:
+	$$ \Delta y_j = \sum_{i=1}^n \frac{\partial \varphi_j}{\partial x_i}(x^0) \Delta x_i + o(\rho(x, x^0)), \quad \text{при } x \to x^0. $$
+	
+	Подставим выражение для $\Delta y_j$ в формулу для $\Delta f$:
+	$$ \Phi(x) - \Phi(x^0) = \sum_{j=1}^m \frac{\partial f}{\partial y_j}(y^0) \left( \sum_{i=1}^n \frac{\partial \varphi_j}{\partial x_i}(x^0) \Delta x_i + o(\rho(x, x^0)) \right) + o(\rho(y, y^0)). $$
+	
+	Раскроем скобки и перегруппируем слагаемые, собирая коэффициенты при $\Delta x_i$:
+	$$ \Phi(x) - \Phi(x^0) = \sum_{i=1}^n \left( \sum_{j=1}^m \frac{\partial f}{\partial y_j}(y^0) \frac{\partial \varphi_j}{\partial x_i}(x^0) \right) \Delta x_i + \omega, $$
+	где остаточный член $\omega$ имеет вид:
+	$$ \omega = \sum_{j=1}^m \frac{\partial f}{\partial y_j}(y^0) \cdot o(\rho(x, x^0)) + o(\rho(y, y^0)). $$
+	
+	Надо доказать, что $\omega = o(\rho(x, x^0))$.
+	
+	1. Первое слагаемое $\sum \dots \cdot o(\rho(x, x^0))$ очевидно есть $o(\rho(x, x^0))$.
+	
+	2. Рассмотрим $o(\rho(y, y^0))$.
+	Запишем $o(\rho(y, y^0)) = \varepsilon(y) \cdot \rho(y, y^0)$, где $\lim_{y \to y^0} \varepsilon(y) = 0$.
+	Если $y=y^0$, полагаем $\varepsilon(y^0)=0$.
+	Так как функции $\varphi_j(x)$ дифференцируемы, они непрерывны, значит при $x \to x^0 \Rightarrow y \to y^0$, и $\varepsilon(y) \to 0$.
+	
+	Оценим $\rho(y, y^0)$:
+	$$ \rho(y, y^0) = \sqrt{\sum_{j=1}^m (\Delta y_j)^2}. $$
+	Используем выражение для $\Delta y_j$:
+	$$ |\Delta y_j| = \left| \sum_{i=1}^n \frac{\partial \varphi_j}{\partial x_i}(x^0) \Delta x_i + o(\rho(x, x^0)) \right| \le C \cdot \rho(x, x^0). $$
+	Следовательно, $\rho(y, y^0) \le K \cdot \rho(x, x^0)$.
+	Тогда:
+	$$ \frac{o(\rho(y, y^0))}{\rho(x, x^0)} = \varepsilon(y) \frac{\rho(y, y^0)}{\rho(x, x^0)} \le \varepsilon(y) \cdot K \xrightarrow{x \to x^0} 0. $$
+	
+	Значит, $\omega = o(\rho(x, x^0))$.
+	
+	Таким образом, мы представили приращение $\Phi(x) - \Phi(x^0)$ в виде линейной комбинации $\Delta x_i$ плюс $o(\rho(x, x^0))$.
+	Следовательно, функция $\Phi(x)$ дифференцируема в точке $x^0$, и коэффициенты при $\Delta x_i$ равны искомым частным производным.
+\end{proof}
+
+\subsection{Примеры вычисления производных сложной функции}
+
+\begin{example}
+	Пусть $z = f(x, y)$, где $x = x(t)$, $y = y(t)$.
+	Тогда $z(t) = f(x(t), y(t))$ — сложная функция одной переменной.
+	$$ \frac{dz}{dt} = \frac{\partial z}{\partial x} \frac{dx}{dt} + \frac{\partial z}{\partial y} \frac{dy}{dt}. $$
+	Это называется \textbf{полной производной} $z$ по $t$.
+\end{example}
+
+\begin{example}
+	Пусть $z = f(x, y)$, где $y = y(x)$.
+	Тогда $z(x) = f(x, y(x))$ — сложная функция.
+	$$ \frac{dz}{dx} = \frac{\partial z}{\partial x} + \frac{\partial z}{\partial y} \frac{dy}{dx}. $$
+	Здесь $\frac{\partial z}{\partial x}$ — частная производная, а $\frac{dz}{dx}$ — полная производная.
+\end{example}

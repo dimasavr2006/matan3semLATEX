@@ -1,0 +1,86 @@
+\section{Достаточное условие измеримости множества в $\mathbb{R}^n$ по Жордану}
+
+% Основано на странице 37 (низ) и странице 38 (верх) рукописи
+
+\begin{lemma}
+	Если множество $G \subset \mathbb{R}^n$ измеримо по Жордану, то цилиндр
+	\begin{equation*}
+		G_h = \{(x_1, \dots, x_n, x_{n+1}) : (x_1, \dots, x_n) \in G, \ 0 \le x_{n+1} \le h\}
+	\end{equation*}
+	является измеримым по Жордану в $\mathbb{R}^{n+1}$, и его мера равна:
+	\begin{equation*}
+		m(G_h) = h \cdot m(G).
+	\end{equation*}
+\end{lemma}
+
+\begin{proof}
+	Так как $G$ --- измеримое по Жордану в $\mathbb{R}^n$, то $\forall \varepsilon > 0 \ \exists A, B$ --- КМ (клеточные множества):
+	\begin{equation*}
+		\begin{cases}
+			A \subset G \subset B \\
+			m(B) - m(A) < \frac{\varepsilon}{h}
+		\end{cases}
+	\end{equation*}
+	
+	Пусть $\Pi \subset \mathbb{R}^n$ --- клетка.
+	Если на $\Pi$ как на основании построить цилиндр с высотой $h$, то получим $(n+1)$-мерную клетку $\Pi_h$.
+	Ее мера: $m(\Pi_h) = h \cdot m(\Pi)$.
+	
+	Если на клеточном множестве $A$ построить цилиндр $A_h$, то $m(A_h) = h \cdot m(A)$ в $\mathbb{R}^{n+1}$.
+	Аналогично для $B_h$.
+	$A_h, B_h$ --- КМ в $\mathbb{R}^{n+1}$.
+	
+	Заметим: $A_h \subset G_h \subset B_h$.
+	Оценим разность мер:
+	\begin{equation*}
+		m(B_h) - m(A_h) = h \cdot m(B) - h \cdot m(A) = h (m(B) - m(A)) < h \cdot \frac{\varepsilon}{h} = \varepsilon.
+	\end{equation*}
+	
+	Следовательно, $G_h$ --- измеримое по Жордану в $\mathbb{R}^{n+1}$.
+	Кроме того, $m(A_h) \le m(G_h) \le m(B_h) \Rightarrow h \cdot m(A) \le m(G_h) \le h \cdot m(B)$.
+	Так как $m(A) \le m(G) \le m(B)$, то $|m(G_h) - h \cdot m(G)| \le h (m(B) - m(A)) < \varepsilon$.
+	Так как $\varepsilon$ произвольно ($\forall$), то $m(G_h) = h \cdot m(G)$.
+\end{proof}
+
+\begin{theorem}
+	Пусть выполняются условия:
+	\begin{enumerate}
+		\item $f(x) \in In(G)$ (интегрируема на $G$).
+		\item $G$ --- ИЖ (измеримое по Жордану).
+	\end{enumerate}
+	Тогда график функции $f(x)$ имеет в $\mathbb{R}^{n+1}$ жорданову меру нуль (т.е. $m(\Gamma_f) = 0$ в $\mathbb{R}^{n+1}$).
+\end{theorem}
+
+\begin{proof}
+	$f(x) \in In(G) \implies \forall \varepsilon > 0 \ \exists T = \{G_i\}, i=\overline{1,N}$ такое, что:
+	\begin{equation*}
+		S_T - s_T = \sum_{i=1}^N (M_i - m_i) m(G_i) < \varepsilon. \quad (*)
+	\end{equation*}
+	
+	Построим на каждом $G_i$ два цилиндра: $\tilde{G}_i$ (нижний, с высотой $m_i$) и $\widehat{G}_i$ (верхний, с высотой $M_i$).
+	Введем множество $A = \bigcup_{i=1}^N (\widehat{G}_i \setminus \tilde{G}_i)$.
+	Это множество --- объединение клеточных множеств (разностей цилиндров), то есть КМ.
+	Его мера:
+	\begin{equation*}
+		m(A) = \sum_{i=1}^N (m(\widehat{G}_i) - m(\tilde{G}_i)) = \sum_{i=1}^N M_i m(G_i) - \sum_{i=1}^N m_i m(G_i) = \sum_{i=1}^N (M_i - m_i) m(G_i).
+	\end{equation*}
+	
+	Заметим, что график функции $\Gamma_f \subset A$.
+	Используя $(*)$, получаем:
+	\begin{equation*}
+		m(A) < \varepsilon.
+	\end{equation*}
+	Так как $\varepsilon$ произвольно ($\forall$), то $m(\Gamma_f) = 0$ в $\mathbb{R}^{n+1}$.
+\end{proof}
+
+\begin{property}[Следствие]
+	\begin{enumerate}
+		\item Если $f(x) \in C^0(G)$;
+		\item $G$ --- ИЖ в $\mathbb{R}^n \implies m(\Gamma_f) = 0$ в $\mathbb{R}^{n+1}$;
+		\item $G$ --- компакт.
+	\end{enumerate}
+\end{property}
+
+\begin{property}[NB]
+	Если $\partial G$ состоит из конечного объединения таких графиков, то $G$ --- ИЖ (измеримое по Жордану).
+\end{property}

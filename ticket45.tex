@@ -1,0 +1,90 @@
+\section{Дифференцируемость скалярного и векторного поля. Производная по направлению. Дивергенция и вихрь. Формула Остроградского – Гаусса}
+
+\subsection{Дифференцируемость и производная скалярного поля}
+
+Пусть $\Omega \subset \mathbb{R}^3$ — область, $f: \Omega \to \mathbb{R}$ — скалярное поле.
+
+\begin{definition}
+	Скалярное поле $f$ называется \textbf{дифференцируемым} в точке $M_0$, если существует вектор $\vec{c}$, такой что:
+	$$ f(M) - f(M_0) = (\vec{M_0 M}, \vec{c}) + o(|\vec{M_0 M}|), \quad \text{при } M \to M_0. $$
+	Вектор $\vec{c}$ называют \textbf{производной скалярного поля} $f$ в точке $M_0$ и обозначают $\nabla f(M_0)$ (читается «набла эф»).
+\end{definition}
+
+В декартовой системе координат, если $M(x, y, z)$ и $M_0(x_0, y_0, z_0)$, то вектор $\vec{c}$ имеет координаты:
+$$ \vec{c} = \left( \frac{\partial f}{\partial x}(M_0), \frac{\partial f}{\partial y}(M_0), \frac{\partial f}{\partial z}(M_0) \right). $$
+Символьный вектор $\nabla = \frac{\partial}{\partial x}\vec{i} + \frac{\partial}{\partial y}\vec{j} + \frac{\partial}{\partial z}\vec{k}$ называется \textbf{оператором Гамильтона}. Тогда $\nabla f(M_0) = \vec{c}$.
+
+\begin{definition}
+	Пусть $\vec{e}$ — единичный вектор. Пусть $\vec{M_0 M} = \vec{e} \cdot t$, $t > 0$.
+	\textbf{Производной скалярного поля $f$ по направлению $\vec{e}$} в точке $M_0$ называют:
+	$$ \frac{\partial f}{\partial e}(M_0) = \lim_{t \to 0} \frac{f(M) - f(M_0)}{t} = (\vec{e}, \nabla) f(M_0). $$
+\end{definition}
+
+\begin{property}
+	Модуль градиента: $\left| \frac{\partial f}{\partial e}(M_0) \right| \le |\nabla f(M_0)|$.
+\end{property}
+
+\subsection{Дифференцируемость и производная векторного поля}
+
+Пусть в области $\Omega \subset \mathbb{R}^3$ задано векторное поле $\vec{a}(M)$.
+
+\begin{definition}
+	Векторное поле $\vec{a}(M)$ называется \textbf{дифференцируемым} в точке $M_0$, если существует линейное преобразование (линейный оператор) $A$, такое что:
+	$$ \vec{a}(M) - \vec{a}(M_0) = A(\vec{M_0 M}) + \vec{o}(|\vec{M_0 M}|), \quad \text{при } M \to M_0. $$
+	Линейное преобразование $A$ называется \textbf{производной векторного поля} в точке $M_0$ и обозначается $\vec{a}'(M_0)$.
+\end{definition}
+
+В координатах, если $\vec{a} = (a_1, a_2, a_3)$, матрица оператора $A$ состоит из частных производных (матрица Якоби): $A_{ij} = \frac{\partial a_i}{\partial x_j}$.
+
+\begin{definition}
+	\textbf{Производная векторного поля по направлению $\vec{e}$} в точке $M_0$ определяется как:
+	$$ \frac{\partial \vec{a}}{\partial e}(M_0) = (\vec{e}, \nabla) \vec{a}(M_0). $$
+\end{definition}
+
+\subsection{Дивергенция и вихрь векторного поля}
+
+Пусть $\vec{a}(M) \in C^1(\Omega)$. В декартовой системе координат $\vec{a}(M) = (P(x, y, z), Q(x, y, z), R(x, y, z))$.
+
+\begin{definition}
+	\textbf{Дивергенцией} (расходимостью) векторного поля называется скалярная функция:
+	$$ \text{div} \, \vec{a} = (\nabla, \vec{a}) = \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z}. $$
+	Дивергенция не зависит от выбора системы координат (является инвариантом).
+\end{definition}
+
+\begin{definition}
+	\textbf{Вихрем} (или ротором) векторного поля называется векторная функция:
+	$$ \text{rot} \, \vec{a} = [\nabla, \vec{a}] = \begin{vmatrix} \vec{i} & \vec{j} & \vec{k} \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ P & Q & R \end{vmatrix} = \left( \frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z} \right)\vec{i} + \left( \frac{\partial P}{\partial z} - \frac{\partial R}{\partial x} \right)\vec{j} + \left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right)\vec{k}. $$
+\end{definition}
+
+\subsection{Формула Остроградского – Гаусса}
+
+\begin{theorem}
+	Пусть $G \subset \mathbb{R}^3$ — ограниченная область.
+	Пусть $\partial G$ — кусочно-гладкая поверхность, ориентированная внешними нормалями.
+	Пусть $\vec{a} = (P, Q, R) \in C^1(\bar{G})$.
+	
+	Тогда поток векторного поля $\vec{a}$ через поверхность $\partial G$ равен тройному интегралу от дивергенции этого поля по области $G$:
+	$$ \iint_{\partial G} (\vec{a}, \vec{n}) \, dS = \iiint_{G} \text{div} \, \vec{a} \, dG. $$
+\end{theorem}
+
+В координатной форме:
+$$ \iint_{\partial G} P \, dy\,dz + Q \, dz\,dx + R \, dx\,dy = \iiint_{G} \left( \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z} \right) dx\,dy\,dz. $$
+
+\begin{proof}[Идея доказательства]
+	Доказательство проводится сначала для областей, элементарных относительно всех осей (цилиндрических брусьев). Например, для слагаемого с $R$:
+	$$ \iiint_G \frac{\partial R}{\partial z} \, dx\,dy\,dz = \iint_{\Omega} \left[ R(x,y,\psi(x,y)) - R(x,y,\varphi(x,y)) \right] dx\,dy, $$
+	что совпадает с поверхностным интегралом $\iint_{\partial G} R \, dx\,dy$ с учетом направления внешней нормали. Затем результат обобщается на более сложные области путем разбиения.
+\end{proof}
+
+\subsection{Понятие объёмно односвязной области}
+
+\begin{definition}
+	Область $G$ называется \textbf{объёмно-односвязной} (ООО), если для любой ограниченной области $\Omega$ выполняется условие:
+	$$ \partial \Omega \subset G \Longrightarrow \Omega \subset G. $$
+\end{definition}
+
+\begin{remark}
+	Интуитивно это означает, что область $G$ не имеет «пустот» или «пузырей» внутри себя (в отличие, например, от шарового слоя).
+	Для объемно-односвязной ограниченной области с кусочно-гладкой границей справедлива формула Остроградского-Гаусса.
+	Если область не является объемно-односвязной (например, имеет «дырку» внутри), формулу Остроградского-Гаусса можно применить, разрезав область перегородками или рассматривая границу как объединение внешней и внутренней границ (с учетом ориентации нормалей).
+\end{remark}

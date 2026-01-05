@@ -1,0 +1,62 @@
+\section{Непрерывность функции нескольких переменных}
+
+\subsection{Непрерывность в точке}
+
+\begin{definition}
+	Пусть $f(x)$ определена в $U(x^0) \subset X$ (метрическое пространство $(X, \rho)$). Функция $f(x)$ называется \textbf{непрерывной в точке} $x_0$, если
+	$$ \lim_{x \to x^0} f(x) = f(x^0). $$
+\end{definition}
+
+\begin{definition}
+	Пусть $f(x)$ определена на $M \subset \mathbb{R}^n$, $x^0$ — предельная точка $M$. Тогда $f(x)$ называют \textbf{непрерывной в точке $x^0$ по множеству $M$}, если
+	$$ \lim_{\substack{x \to x^0 \\ x \in M}} f(x) = f(x^0). $$
+\end{definition}
+
+\textbf{NB:} Если $x^0$ — изолированная точка $M$, то $f(x)$ считается непрерывной в точке $x^0$ по множеству $M$.
+Однако $f(x)$ может быть непрерывна в точке $(0,0)$ по любому лучу, но не являться непрерывной в точке $(0,0)$ (как функция двух переменных).
+
+\begin{example}
+	$$ f(x, y) = \begin{cases} \frac{2x^2 y}{x^4 + y^2}, & x^2 + y^2 > 0 \\ 0, & x=y=0 \end{cases} $$
+	$$ \lim_{\substack{x \to 0 \\ y \to 0}} f(x, y) \neq 0 \Rightarrow f(x, y) \notin C^0(0,0). $$
+	Однако по любому направлению предел равен 0 (см. пример из билета 5), то есть функция непрерывна по направлениям.
+\end{example}
+
+\subsection{Связь понятий}
+
+Для функции $f(x, y)$ непрерывность в точке $(x_0, y_0)$ (как функции двух переменных) влечет непрерывность по каждому переменному в отдельности и непрерывность по любому направлению. Обратное, вообще говоря, неверно.
+
+\subsection{Непрерывность сложной функции}
+
+\begin{theorem}[Непрерывность сложной функции]
+	Пусть:
+	\begin{enumerate}
+		\item Функции $\varphi_1(x), \dots, \varphi_n(x)$ определены в $U(x^0)$, $x^0 \in \mathbb{R}^n$.
+		\item $\varphi_i(x) \in C^0(x^0)$ для всех $i = \overline{1,n}$.
+		\item Функция $f(y) = f(y_1, y_2, \dots, y_n)$ определена в $V(y^0)$, где
+		$$ y_i = \varphi_i(x), \quad i = \overline{1,n}, \quad y^0 = (\varphi_1(x^0), \dots, \varphi_n(x^0)). $$
+		\item $f(y) \in C^0(y^0)$.
+	\end{enumerate}
+	Тогда в некоторой окрестности точки $x^0$ будет существовать \textbf{сложная функция}
+	$$ \Phi(x) = f(\varphi_1(x), \varphi_2(x), \dots, \varphi_n(x)), $$
+	и эта функция непрерывна в точке $x^0$: $\Phi(x) \in C^0(x^0)$.
+\end{theorem}
+
+\begin{proof}
+	Так как $f(y) \in C^0(y^0)$, то по определению:
+	$$ \forall \varepsilon > 0 \quad \exists B(y^0, \delta) : \forall y \in B(y^0, \delta) \cap V(y^0) \Rightarrow |f(y) - f(y^0)| < \varepsilon. $$
+	Так как $\varphi_i(x) \in C^0(x^0)$, $i = \overline{1,n}$, то для найденного $\delta$ существует окрестность $B(x^0, \delta_i)$ такая, что
+	$$ \forall x \in B(x^0, \delta_i) \cap U(x^0) \Rightarrow |\varphi_i(x) - \varphi_i(x^0)| < \frac{\delta}{\sqrt{n}}. $$
+	
+	Возьмем $\delta_* = \min \{ \delta_1, \dots, \delta_n \}$. Тогда $\forall x \in B(x^0, \delta_*) \cap U(x^0)$:
+	$$ \forall i = \overline{1,n} \quad |\varphi_i(x) - \varphi_i(x^0)| < \frac{\delta}{\sqrt{n}}. $$
+	Оценим расстояние в $\mathbb{R}^n$:
+	$$ \rho(y, y^0) = \sqrt{\sum_{i=1}^n (\varphi_i(x) - \varphi_i(x^0))^2} < \sqrt{\sum_{i=1}^n \frac{\delta^2}{n}} = \sqrt{\delta^2} = \delta. $$
+	
+	Следовательно, точка $(\varphi_1(x), \dots, \varphi_n(x)) \in B(y^0, \delta)$.
+	Так как $y \in B(y^0, \delta)$, то определена $f(y_1, \dots, y_n)$, а значит в $B(x^0, \delta_*)$ определена сложная функция $\Phi(x)$.
+	
+	Докажем непрерывность:
+	$$ |\Phi(x) - \Phi(x^0)| = |f(\varphi_1(x), \dots, \varphi_n(x)) - f(\varphi_1(x^0), \dots, \varphi_n(x^0))| = |f(y) - f(y^0)| < \varepsilon. $$
+	Это верно для $\forall x \in B(x^0, \delta_*)$.
+	Следовательно, $\Phi(x) \in C^0(x^0)$.
+\end{proof}

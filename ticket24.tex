@@ -1,0 +1,94 @@
+\section{Кратный интеграл Римана}
+
+% Основано на странице 33 (середина и низ) и странице 34 (верх) рукописи
+
+\begin{definition}
+	Пусть множество $G \subset \mathbb{R}^n$ --- измеримое по Жордану (ИЖ).
+	Совокупность множеств $\{G_1, \dots, G_N\}$ называется \textit{разбиением} множества $G$, если:
+	\begin{enumerate}
+		\item $G_i$ --- ИЖ, $i=\overline{1,N}$.
+		\item $G = \bigcup_{i=1}^N G_i$.
+		\item $G_j \cap G_k = \emptyset$ при $j \neq k$ (в смысле внутренних точек, или $m(G_j \cap G_k) = 0$).
+	\end{enumerate}
+	Обозначение разбиения: $T = \{G_i\}, \ i=\overline{1,N}$.
+\end{definition}
+
+\begin{definition}
+	Пусть $d(G_i)$ --- диаметр $G_i$, то есть $d(G_i) = \sup_{x,y \in G_i} \rho(x,y)$.
+	Число $\lambda(T) = \max_i d(G_i)$ называется \textit{мелкостью разбиения} $T$ (или рангом разбиения).
+\end{definition}
+
+\begin{definition}
+	Разбиение $T' = \{G'_k\}$ называется \textit{продолжением} (измельчением) разбиения $T = \{G_i\}$, если $\forall G'_k \ \exists G_i : G'_k \subset G_i$.
+	Обозначение: $T < T'$.
+\end{definition}
+
+\begin{property}[NB]
+	Если $T < T'$, то $\lambda(T') \le \lambda(T)$.
+\end{property}
+
+\subsection*{Интегральные суммы Римана и Дарбу}
+
+\begin{definition}
+	Пусть $f(x) : G \to \mathbb{R}$, $G$ --- ИЖ.
+	Пусть $T = \{G_i\}$ --- разбиение $G$.
+	Выберем в каждом $G_i$ точку $\xi_i$ ($\forall G_i : \xi_i \in G_i$).
+	Выражение:
+	\begin{equation*}
+		\sigma_T(f, \xi, G) = \sum_{i=1}^N f(\xi_i) \cdot m(G_i)
+	\end{equation*}
+	называется \textit{интегральной суммой Римана} функции $f$ на множестве $G$, соответствующей разбиению $T$ и выборке $\xi = (\xi_1, \dots, \xi_N)$.
+	(Для краткости принято обозначение $\sigma_T$).
+\end{definition}
+
+\begin{definition}
+	Пусть $f(x)$ ограничена на $G \implies \forall T = \{G_i\}$ определены числа:
+	\begin{equation*}
+		m_i = \inf_{x \in G_i} f(x), \quad M_i = \sup_{x \in G_i} f(x).
+	\end{equation*}
+	Выражения:
+	\begin{equation*}
+		\underline{S}_T = \sum_{i=1}^N m_i \cdot m(G_i), \quad \overline{S}_T = \sum_{i=1}^N M_i \cdot m(G_i)
+	\end{equation*}
+	называются \textit{нижней} и \textit{верхней суммами Дарбу}, соответствующими разбиению $T$.
+\end{definition}
+
+\subsection*{Интеграл Римана (как предел интегральной суммы)}
+
+\begin{definition}
+	Число $I$ называется \textit{пределом интегральной суммы} $\sigma_T$ при мелкости разбиения $\lambda(T) \to 0$, если $\forall \varepsilon > 0 \ \exists \delta = \delta(\varepsilon) > 0$:
+	\begin{equation*}
+		\forall T \ (\lambda(T) < \delta) \text{ и } \forall \xi \text{ (выборке)} \text{ выполняется: } |I - \sigma_T(f, \xi, G)| < \varepsilon.
+	\end{equation*}
+\end{definition}
+
+\begin{definition}
+	Если существует $I = \lim_{\lambda(T) \to 0} \sigma_T$, то $I$ называют \textit{кратным интегралом Римана} от $f(x)$ на множестве $G$.
+	Обозначения:
+	\begin{equation*}
+		\int_G f(x) \, dx, \quad \underbrace{\int \dots \int}_{n \text{ раз}} f(x_1, \dots, x_n) \, dx_1 \dots dx_n.
+	\end{equation*}
+	При $n=2$ интеграл называют \textit{двойным} ($\iint_G f(x,y) dx dy$), при $n=3$ --- \textit{тройным} ($\iiint_G f(x,y,z) dx dy dz$).
+\end{definition}
+
+\begin{theorem}[Критерий интегрируемости]
+	\begin{equation*}
+		f(x) \in In(G) \iff 
+		\begin{cases}
+			1) \ f(x) \text{ ограничена на } G \\
+			2) \ G \subset \mathbb{R}^n, \text{ измеримое по Жордану}
+		\end{cases}
+	\end{equation*}
+	и выполняется условие:
+	\begin{equation*}
+		\forall \varepsilon > 0 \ \exists \delta = \delta(\varepsilon) > 0 : \forall T, \lambda(T) < \delta \implies \overline{S}_T - \underline{S}_T < \varepsilon
+	\end{equation*}
+	или
+	\begin{equation*}
+		\lim_{\lambda(T) \to 0} (\overline{S}_T - \underline{S}_T) = 0.
+	\end{equation*}
+\end{theorem}
+
+\begin{proof}
+	Аналогично как и для определенного интеграла (одномерный случай).
+\end{proof}

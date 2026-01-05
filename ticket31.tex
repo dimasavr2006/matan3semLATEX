@@ -1,0 +1,56 @@
+\section{Сведение тройных интегралов к повторным}
+
+\begin{definition}
+	Область $\Omega \subset \mathbb{R}^3$ называется \textbf{элементарной относительно оси Oz}, если она может быть представлена в виде:
+	$$ \Omega = \{(x,y,z) : (x,y) \in G \subset \mathbb{R}^2, \, z_1(x,y) < z < z_2(x,y)\}, $$
+	где:
+	\begin{itemize}
+		\item $G$ — ограниченная область (проекция тела $\Omega$ на плоскость $Oxy$);
+		\item функции $z_1(x,y), z_2(x,y) \in C^0(\bar{G})$.
+	\end{itemize}
+	Графически это тело, ограниченное снизу поверхностью $z=z_1(x,y)$, сверху $z=z_2(x,y)$, а с боков — цилиндрической поверхностью с направляющей $\partial G$.
+\end{definition}
+
+\begin{theorem}
+	Пусть выполняются условия:
+	\begin{enumerate}
+		\item Функция $f(x,y,z) \in C^0(\bar{\Omega})$.
+		\item $\Omega$ — элементарная область относительно оси $Oz$.
+	\end{enumerate}
+	Тогда тройной интеграл сводится к повторному по формуле:
+	$$ \iiint_{\Omega} f(x,y,z) \, dx dy dz = \iint_{G} dx dy \left[ \int_{z_1(x,y)}^{z_2(x,y)} f(x,y,z) \, dz \right]. $$
+\end{theorem}
+
+\begin{proof}
+	Доказательство проводится аналогично случаю сведения двойного интеграла к повторному (через интегральные суммы Дарбу и свойства аддитивности).
+\end{proof}
+
+\subsection*{Пример вычисления}
+Вычислить интеграл $\iiint_{\Omega} z \, dx dy dz$, где область $\Omega$ ограничена плоскостями:
+$$ x+y+z=1, \quad x=0, \quad y=0, \quad z=0. $$
+Это симплекс в первом октанте.
+1. Проекция на плоскость $Oxy$: $G = \{(x,y) : 0 \le x \le 1, \, 0 \le y \le 1-x\}$.
+2. Ограничения по $z$: $0 \le z \le 1-x-y$.
+3. Вычисление:
+$$ I = \iint_{G} dx dy \int_0^{1-x-y} z \, dz = \iint_{G} \left. \frac{z^2}{2} \right|_0^{1-x-y} dx dy = \frac{1}{2} \iint_{G} (1-x-y)^2 \, dx dy. $$
+Сведем двойной интеграл к повторному:
+$$ \frac{1}{2} \int_0^1 dx \int_0^{1-x} (1-x-y)^2 \, dy = \frac{1}{2} \int_0^1 dx \left[ -\frac{(1-x-y)^3}{3} \right]_0^{1-x} = $$
+$$ = \frac{1}{2} \int_0^1 \left( 0 - \left( -\frac{(1-x)^3}{3} \right) \right) dx = \frac{1}{6} \int_0^1 (1-x)^3 \, dx = \left. -\frac{1}{24} (1-x)^4 \right|_0^1 = \frac{1}{24}. $$
+
+\subsection*{Обобщение на случай $\mathbb{R}^{n+1}$}
+
+\begin{definition}
+	Область $\Omega$ из $\mathbb{R}^{n+1}$ называется \textbf{элементарной относительно оси $Ox_{n+1}$}, если
+	$$ \Omega = \{ x \in \mathbb{R}^{n+1} : (x_1, \dots, x_n) \in G \subset \mathbb{R}^n, \, \varphi(x_1, \dots, x_n) < x_{n+1} < \psi(x_1, \dots, x_n) \}, $$
+	где $G$ — ограничена в $\mathbb{R}^n$, а $\varphi, \psi \in C^0(\bar{G})$.
+\end{definition}
+
+\begin{theorem}
+	Пусть:
+	\begin{enumerate}
+		\item Область $\Omega$ элементарна относительно оси $Ox_{n+1}$.
+		\item $f(x_1, \dots, x_{n+1}) \in C^0(\bar{\Omega})$.
+	\end{enumerate}
+	Тогда справедливо равенство:
+	$$ \int_{\Omega} f(x_1, \dots, x_{n+1}) \, dx_1 \dots dx_{n+1} = \int_{G} dx_1 \dots dx_n \left[ \int_{\varphi(x_1, \dots, x_n)}^{\psi(x_1, \dots, x_n)} f(x_1, \dots, x_{n+1}) \, dx_{n+1} \right]. $$
+\end{theorem}

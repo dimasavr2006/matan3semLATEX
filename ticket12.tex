@@ -1,0 +1,109 @@
+\section{Частные производные высших порядков. Теорема о смешанных производных}
+
+\subsection{Частные производные высших порядков}
+
+\begin{definition}
+	Пусть $G \subset \mathbb{R}^n$, $G$ — открытое множество. Пусть $x \in G$ и существует частная производная первого порядка $\frac{\partial f}{\partial x_i}(x)$.
+	Если существует
+	\[
+	\frac{\partial}{\partial x_j} \left( \frac{\partial f}{\partial x_i} \right) \Bigg|_{x=x^0},
+	\]
+	то она называется \textbf{частной производной II-го порядка} и обозначается:
+	\[
+	\frac{\partial^2 f}{\partial x_j \partial x_i}(x^0) \quad \text{или} \quad f''_{x_i x_j}(x^0).
+	\]
+\end{definition}
+
+\textbf{NB:} Порядок дифференцирования важен. Запись $\frac{\partial}{\partial x_j} (\frac{\partial f}{\partial x_i})$ означает, что сначала берется производная по $x_i$, а затем полученный результат дифференцируется по $x_j$.
+
+\begin{definition}
+	Производные вида $\frac{\partial^2 f}{\partial y \partial x}$ и $\frac{\partial^2 f}{\partial x \partial y}$ (где дифференцирование ведется по разным переменным) называются \textbf{смешанными производными}.
+\end{definition}
+
+Вообще говоря, $\frac{\partial^2 f}{\partial y \partial x} \neq \frac{\partial^2 f}{\partial x \partial y}$.
+
+\subsection{Теорема о смешанных производных}
+
+\begin{theorem}
+	Пусть:
+	\begin{enumerate}
+		\item Смешанные производные $f''_{xy}(x,y)$ и $f''_{yx}(x,y)$ определены в некоторой окрестности $U(x_0, y_0)$.
+		\item Эти производные непрерывны в точке $(x_0, y_0)$, то есть $f''_{xy}, f''_{yx} \in C^\circ((x_0, y_0))$.
+	\end{enumerate}
+	Тогда смешанные производные в этой точке равны:
+	\[
+	f''_{xy}(x_0, y_0) = f''_{yx}(x_0, y_0).
+	\]
+\end{theorem}
+
+\begin{proof}
+	Пусть $f_{xy}, f_{yx}$ определены в прямоугольнике $\Pi = \{ (x,y) : |x-x_0|<\xi, |y-y_0|<\eta \} \subset U(x_0, y_0)$.
+	
+	Рассмотрим вспомогательную функцию (вторую смешанную разность):
+	\[
+	W(x,y) = f(x,y) - f(x_0, y) - f(x, y_0) + f(x_0, y_0).
+	\]
+	Пусть $y$ фиксировано, $y \in (y_0-\eta, y_0+\eta)$. Введем функцию одной переменной $x$:
+	\[
+	\varphi(x) = f(x,y) - f(x, y_0).
+	\]
+	Заметим, что $\varphi(x) \in \mathcal{D}'((x_0-\xi, x_0+\xi))$.
+	
+	Перепишем $W(x,y)$ через $\varphi$:
+	\[
+	W(x,y) = \varphi(x) - \varphi(x_0).
+	\]
+	Пусть $\Delta x = x - x_0$. Применим к $\varphi(x)$ теорему Лагранжа на отрезке $[x_0, x]$:
+	\[
+	\varphi(x) - \varphi(x_0) = \varphi'(x_0 + \theta_1 \Delta x) \cdot (x-x_0) = \varphi'(x_0 + \theta_1 \Delta x) \Delta x, \quad 0 < \theta_1 < 1.
+	\]
+	Найдем производную $\varphi'(t)$:
+	\[
+	\varphi'(t) = f'_x(t, y) - f'_x(t, y_0).
+	\]
+	Тогда:
+	\[
+	W(x,y) = \left( f'_x(x_0 + \theta_1 \Delta x, y) - f'_x(x_0 + \theta_1 \Delta x, y_0) \right) \Delta x.
+	\]
+	
+	Теперь зафиксируем $x^* = x_0 + \theta_1 \Delta x$. Выражение в скобках можно рассматривать как приращение функции $g(y) = f'_x(x^*, y)$ на отрезке $[y_0, y]$.
+	Применим теорему Лагранжа к $g(y)$:
+	\[
+	g(y) - g(y_0) = g'(y_0 + \theta_2 \Delta y) \Delta y, \quad \Delta y = y - y_0, \, 0 < \theta_2 < 1.
+	\]
+	Так как $g'(y) = (f'_x)'_y = f''_{xy}$, получаем:
+	\[
+	W(x,y) = f''_{xy}(x_0 + \theta_1 \Delta x, y_0 + \theta_2 \Delta y) \Delta x \Delta y.
+	\]
+	
+	\textbf{Аналогично}, меняя порядок действий. Зафиксируем $x$ и введем $\psi(y) = f(x,y) - f(x_0, y)$.
+	Тогда $W(x,y) = \psi(y) - \psi(y_0)$. Применяя теорему Лагранжа сначала по $y$, затем по $x$, получим:
+	\[
+	W(x,y) = f''_{yx}(x_0 + \theta_3 \Delta x, y_0 + \theta_4 \Delta y) \Delta y \Delta x, \quad 0 < \theta_3, \theta_4 < 1.
+	\]
+	
+	Приравниваем два выражения для $W(x,y)$ и сокращаем на $\Delta x \Delta y \neq 0$:
+	\[
+	f''_{xy}(x_0 + \theta_1 \Delta x, y_0 + \theta_2 \Delta y) = f''_{yx}(x_0 + \theta_3 \Delta x, y_0 + \theta_4 \Delta y).
+	\]
+	Перейдем к пределу при $\Delta x \to 0, \Delta y \to 0$.
+	Так как по условию $f''_{xy}$ и $f''_{yx}$ непрерывны в точке $(x_0, y_0)$ ($C^\circ(x_0, y_0)$), то:
+	\[
+	\lim_{\substack{\Delta x \to 0 \\ \Delta y \to 0}} f''_{xy}(x_0 + \theta_1 \Delta x, y_0 + \theta_2 \Delta y) = f''_{xy}(x_0, y_0),
+	\]
+	\[
+	\lim_{\substack{\Delta x \to 0 \\ \Delta y \to 0}} f''_{yx}(x_0 + \theta_3 \Delta x, y_0 + \theta_4 \Delta y) = f''_{yx}(x_0, y_0).
+	\]
+	Следовательно:
+	\[
+	f''_{xy}(x_0, y_0) = f''_{yx}(x_0, y_0).
+	\]
+\end{proof}
+
+\subsection{Обобщение}
+
+Понятие частных производных высших порядков обобщается на случай $m$-го порядка для функции $n$ переменных $f(x_1, \dots, x_n)$.
+\[
+\frac{\partial^m f}{\partial x_{k_m} \dots \partial x_{k_1}} \quad \text{где } \sum_{i=1}^n k_i = m.
+\]
+Если все частные производные непрерывны, то результат дифференцирования не зависит от порядка взятия производных.

@@ -1,0 +1,110 @@
+\section{Понятие n-мерного координатного пространства. Топология метрических пространств}
+
+\begin{definition}
+	Пространством $\mathbb{R}^n$ называется множество упорядоченных наборов
+	$$ \mathbb{R}^n = \{ (x_1, x_2, \dots, x_n) : x_i \in \mathbb{R}, i = \overline{1,n} \}. $$
+	Иногда $\mathbb{R}^n$ называют пространством арифметических векторов.
+	Элемент $x = (x_1, \dots, x_n)$ называется точкой пространства $\mathbb{R}^n$.
+\end{definition}
+
+\begin{definition}
+	Пусть $X$ — множество. Пара $(X, \rho)$ называется \textbf{метрическим пространством}, если задана функция $\rho: X \times X \to \mathbb{R}$ (метрика, расстояние), удовлетворяющая аксиомам для $\forall x, y, z \in X$:
+	\begin{enumerate}
+		\item $\rho(x, y) \ge 0$ (неотрицательность), причем $\rho(x, y) = 0 \Leftrightarrow x = y$;
+		\item $\rho(x, y) = \rho(y, x)$ (симметрия);
+		\item $\rho(x, z) \le \rho(x, y) + \rho(y, z)$ (неравенство треугольника).
+	\end{enumerate}
+\end{definition}
+
+В пространстве $\mathbb{R}^n$ часто рассматривается \textbf{евклидова метрика}:
+$$ \rho(x, y) = \sqrt{\sum_{i=1}^n (x_i - y_i)^2}. $$
+
+\subsection{Топология метрического пространства}
+
+\begin{definition}
+	\textbf{Открытым шаром} в метрическом пространстве $(X, \rho)$ с центром в точке $x_0 \in X$ радиуса $\varepsilon$ называется множество:
+	$$ B(x_0, \varepsilon) = \{ x \in X : \rho(x, x_0) < \varepsilon \}. $$
+\end{definition}
+
+\begin{definition}
+	\textbf{Замкнутым шаром} называется множество:
+	$$ \bar{B}(x_0, \varepsilon) = \{ x \in X : \rho(x, x_0) \le \varepsilon \}. $$
+\end{definition}
+
+\begin{definition}
+	Множество $G \subset X$ называется \textbf{открытым} в метрическом пространстве $(X, \rho)$, если
+	$$ \forall x_0 \in G \quad \exists \varepsilon > 0 : B(x_0, \varepsilon) \subset G. $$
+\end{definition}
+
+\begin{lemma}[Об открытости открытого шара]
+	Открытый шар $B(x_0, \varepsilon)$ в метрическом пространстве $(X, \rho)$ является открытым множеством.
+\end{lemma}
+
+\begin{proof}
+	Пусть $x \in B(x_0, \varepsilon)$. Это означает, что $\rho(x, x_0) < \varepsilon$.
+	Необходимо доказать, что существует $\tilde{\varepsilon} > 0$ такое, что $\tilde{B}(x, \tilde{\varepsilon}) \subset B(x_0, \varepsilon)$.
+	
+	Возьмем $\tilde{\varepsilon} = \varepsilon - \rho(x, x_0) > 0$.
+	Пусть $y \in \tilde{B}(x, \tilde{\varepsilon})$, то есть $\rho(y, x) < \tilde{\varepsilon}$.
+	Проверим, принадлежит ли $y$ исходному шару $B(x_0, \varepsilon)$. Используем неравенство треугольника:
+	$$ \rho(y, x_0) \le \rho(y, x) + \rho(x, x_0) < \tilde{\varepsilon} + \rho(x, x_0). $$
+	Подставим значение $\tilde{\varepsilon}$:
+	$$ \rho(y, x_0) < (\varepsilon - \rho(x, x_0)) + \rho(x, x_0) = \varepsilon. $$
+	Следовательно, $y \in B(x_0, \varepsilon)$. Таким образом, $B(x_0, \varepsilon)$ — открытое множество.
+\end{proof}
+
+\subsection{Окрестности}
+
+\begin{definition}
+	\textbf{Окрестностью} точки $x_0 \in X$ в метрическом пространстве $(X, \rho)$ называется любое открытое множество, содержащее точку $x_0$.
+	Обозначение: $U(x_0)$ или $V(x_0)$.
+\end{definition}
+
+\begin{definition}
+	\textbf{$\varepsilon$-окрестностью} точки $x_0 \in X$ называется открытый шар $B(x_0, \varepsilon)$.
+\end{definition}
+
+\begin{definition}
+	\textbf{Проколотой окрестностью} точки $x_0 \in X$ называется окрестность точки $x_0$ за исключением самой точки $x_0$:
+	$$ \mathring{U}(x_0) = U(x_0) \setminus \{x_0\}. $$
+\end{definition}
+
+\subsection{Замкнутые множества}
+
+\begin{definition}
+	\textbf{Замкнутым множеством} в метрическом пространстве $(X, \rho)$ называется множество, дополнение к которому — открытое множество в $(X, \rho)$.
+	$$ G \subset X \text{ --- замкнутое} \Leftrightarrow G^c = X \setminus G \text{ --- открытое}. $$
+\end{definition}
+
+\subsection{Свойства открытых множеств}
+
+\begin{theorem}
+	Открытые множества в метрическом пространстве $(X, \rho)$ обладают следующими свойствами:
+	\begin{enumerate}
+		\item Все пространство $X$ — открыто. Пустое множество $\emptyset$ — открыто.
+		\item Объединение любого числа (семейства) открытых множеств — открытое множество.
+		\item Пересечение конечного числа открытых множеств — открытое множество.
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	\textbf{Пункт 1.} Очевидно по определению (для $X$ любой шар внутри $X$, для $\emptyset$ условие выполняется тривиально).
+	
+	\textbf{Пункт 2.} Пусть $G = \bigcup_{\alpha \in A} G_\alpha$, где $A$ — некоторое множество индексов, и $\forall G_\alpha$ — открыто в $(X, \rho)$.
+	$$ \forall x \in G \Rightarrow x \in \bigcup_{\alpha \in A} G_\alpha \Rightarrow \exists \alpha \in A : x \in G_\alpha. $$
+	Так как $G_\alpha$ открыто, то $\exists B(x, \varepsilon) \subset G_\alpha$.
+	Следовательно:
+	$$ B(x, \varepsilon) \subset G_\alpha \subset \bigcup_{\alpha \in A} G_\alpha = G \Rightarrow B(x, \varepsilon) \subset G. $$
+	Значит, $G$ — открытое множество.
+	
+	\textbf{Пункт 3.} Пусть $G = \bigcap_{i=1}^n G_i$, где $G_i$ — открытые множества.
+	Докажем, что $G$ — открытое.
+	$$ \forall x \in G \Rightarrow x \in \bigcap_{i=1}^n G_i \Rightarrow x \in G_i \quad \forall i = \overline{1,n}. $$
+	Так как каждое $G_i$ открыто, то для каждого $i$ существует свой радиус $\varepsilon_i > 0$ такой, что $B(x, \varepsilon_i) \subset G_i$.
+	
+	Возьмем $\varepsilon = \min_{i=\overline{1,n}} \varepsilon_i$. Тогда для всех $i$:
+	$$ B(x, \varepsilon) \subset B(x, \varepsilon_i) \subset G_i. $$
+	Следовательно:
+	$$ B(x, \varepsilon) \subset \bigcap_{i=1}^n G_i = G. $$
+	Значит, $G$ — открытое множество.
+\end{proof}

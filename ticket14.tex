@@ -1,0 +1,106 @@
+\section{Формула Тейлора для функции нескольких переменных. Следствие}
+
+\subsection{Предварительные замечания}
+
+Пусть $x, y \in \mathbb{R}^n$.
+\[
+\Delta x = dx = x - x^0, \quad |x| = |\Delta x| = \sqrt{\sum_{i=1}^n (\Delta x_i)^2}.
+\]
+
+\subsection{Теорема Тейлора (с остаточным членом в форме Лагранжа)}
+
+\begin{theorem}
+	Пусть $f(x) \in C^m(B(x^0, \delta))$, то есть функция имеет непрерывные частные производные до $m$-го порядка включительно в шаре $B(x^0, \delta)$.
+	Тогда для любой точки $x^0 + \Delta x \in B(x^0, \delta)$ существует $\theta \in (0,1)$, такое что справедлива \textbf{формула Тейлора}:
+	\[
+	f(x^0 + \Delta x) = f(x^0) + \sum_{k=1}^{m-1} \frac{d^k f(x^0)}{k!} + r_m(x),
+	\]
+	где остаточный член $r_m(x)$ в форме Лагранжа имеет вид:
+	\[
+	r_m(x) = \frac{1}{m!} d^m f(x^0 + \theta \Delta x).
+	\]
+\end{theorem}
+
+Здесь под $d^k f(\xi)$ понимается значение $k$-го дифференциала, записанное через формальный оператор:
+\[
+d^k f(\xi) = \left( \sum_{i=1}^n \frac{\partial}{\partial x_i} dx_i \right)^k f(\xi) = \sum_{i_1 \dots i_k} \frac{\partial^k f(\xi)}{\partial x_{i_1} \dots \partial x_{i_k}} dx_{i_1} \dots dx_{i_k}.
+\]
+
+\begin{proof}
+	Так как шар $B(x^0, \delta)$ — выпуклое множество, то отрезок, соединяющий $x^0$ и $x^0+\Delta x$, целиком лежит в шаре:
+	\[
+	[x^0, x^0+\Delta x] = \{ x^0 + t\Delta x \mid t \in [0,1] \} \subset B(x^0, \delta).
+	\]
+	Рассмотрим вспомогательную функцию одной переменной $t$:
+	\[
+	\varphi(t) = f(x^0 + t \Delta x), \quad t \in [0,1].
+	\]
+	Так как $f \in C^m$, то $\varphi(t) \in C^m([0,1])$.
+	
+	Запишем формулу Маклорена (Тейлора в нуле) для функции $\varphi(t)$ с остаточным членом в форме Лагранжа:
+	\[
+	\varphi(t) = \varphi(0) + \varphi'(0)t + \dots + \frac{\varphi^{(m-1)}(0)}{(m-1)!}t^{m-1} + \frac{\varphi^{(m)}(\theta t)}{m!} t^m, \quad 0 < \theta < 1.
+	\]
+	Положим $t=1$:
+	\[
+	\varphi(1) = \varphi(0) + \varphi'(0) + \dots + \frac{\varphi^{(m-1)}(0)}{(m-1)!} + \frac{\varphi^{(m)}(\theta)}{m!}.
+	\]
+	
+	Вычислим производные $\varphi(t)$. Используя правило дифференцирования сложной функции:
+	\[
+	\varphi'(t) = \sum_{i=1}^n \frac{\partial f(x^0 + t\Delta x)}{\partial x_i} \Delta x_i = df(x^0 + t\Delta x) \quad (\text{при фиксированных } dx_i=\Delta x_i).
+	\]
+	Аналогично для высших порядков:
+	\[
+	\varphi^{(k)}(t) = \left( \sum_{i=1}^n \frac{\partial}{\partial x_i} \Delta x_i \right)^k f(x^0 + t\Delta x) = d^k f(x^0 + t\Delta x).
+	\]
+	
+	Подставляя значения при $t=0$ и $t=\theta$:
+	\[
+	\varphi(0) = f(x^0), \quad \varphi^{(k)}(0) = d^k f(x^0), \quad \varphi^{(m)}(\theta) = d^m f(x^0 + \theta \Delta x).
+	\]
+	И так как $\varphi(1) = f(x^0 + \Delta x)$, получаем требуемую формулу:
+	\[
+	f(x^0 + \Delta x) = f(x^0) + df(x^0) + \dots + \frac{d^{m-1}f(x^0)}{(m-1)!} + \frac{1}{m!} d^m f(x^0 + \theta \Delta x).
+	\]
+\end{proof}
+
+\subsection{Следствие (Формула Тейлора с остаточным членом в форме Пеано)}
+
+\begin{theorem}
+	Пусть $f(x) \in C^m(B(x^0, \delta))$. Тогда справедливо разложение:
+	\[
+	f(x) = f(x^0) + \sum_{k=1}^m \frac{d^k f(x^0)}{k!} + o(|\Delta x|^m) \quad \text{при } |\Delta x| \to 0.
+	\]
+\end{theorem}
+
+\begin{proof}
+	Рассмотрим остаточный член из теоремы выше:
+	\[
+	r_m(x) = \frac{d^m f(x^0 + \theta \Delta x)}{m!} = \frac{1}{m!} \sum_{i_1 \dots i_m} \frac{\partial^m f(x^0 + \theta \Delta x)}{\partial x_{i_1} \dots \partial x_{i_m}} \Delta x_{i_1} \dots \Delta x_{i_m}.
+	\]
+	Так как частные производные $m$-го порядка непрерывны ($f \in C^m$), то:
+	\[
+	\frac{\partial^m f(x^0 + \theta \Delta x)}{\partial x_{i_1} \dots \partial x_{i_m}} = \frac{\partial^m f(x^0)}{\partial x_{i_1} \dots \partial x_{i_m}} + \alpha_{i_1 \dots i_m},
+	\]
+	где $\alpha_{i_1 \dots i_m} \to 0$ при $\Delta x \to 0$ (так как аргумент $x^0 + \theta \Delta x \to x^0$).
+	
+	Тогда $r_m(x)$ можно переписать как:
+	\[
+	r_m(x) = \frac{1}{m!} \underbrace{\sum \frac{\partial^m f(x^0)}{\dots} \Delta x \dots}_{d^m f(x^0)} + \underbrace{\frac{1}{m!} \sum \alpha_{i_1 \dots i_m} \Delta x_{i_1} \dots \Delta x_{i_m}}_{\omega}.
+	\]
+	Оценим слагаемое $\omega$:
+	\[
+	|\omega| \le \frac{1}{m!} \sum |\alpha| \cdot |\Delta x_{i_1}| \dots |\Delta x_{i_m}|.
+	\]
+	Так как $|\Delta x_i| \le |\Delta x|$, то произведение $m$ штук $\Delta x_k$ оценивается как $|\Delta x|^m$.
+	\[
+	\lim_{\Delta x \to 0} \frac{\omega}{|\Delta x|^m} = 0 \quad (\text{так как } \alpha \to 0).
+	\]
+	Следовательно, $\omega = o(|\Delta x|^m)$.
+	
+	Итого получаем:
+	\[
+	f(x^0 + \Delta x) = f(x^0) + \sum_{k=1}^{m-1} \frac{d^k f(x^0)}{k!} + \frac{d^m f(x^0)}{m!} + o(|\Delta x|^m).
+	\]
+\end{proof}

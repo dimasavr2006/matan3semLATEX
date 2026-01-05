@@ -1,0 +1,89 @@
+\section{Классы интегрируемых функций}
+
+% Основано на странице 36 рукописи
+
+\begin{theorem}
+	Непрерывная на измеримом по Жордану компакте $G$ функция $f(x)$ интегрируема на этом компакте.
+\end{theorem}
+
+\begin{proof}
+	Доказательство такое же, как и для $x \in \mathbb{R}^1$.
+\end{proof}
+
+\begin{theorem}
+	Пусть выполняются условия:
+	\begin{enumerate}
+		\item $f(x)$ --- ограничена на $G \subset \mathbb{R}^n$.
+		\item $G$ --- измеримый по Жордану компакт (ИЖ компакт).
+		\item Множество $E = \{x \in G : f(x) \notin C^0\}$ имеет меру нуль, т.е. $m(E) = 0$.
+	\end{enumerate}
+	Тогда $f(x) \in In(G)$ (интегрируема на $G$).
+\end{theorem}
+
+\begin{proof}
+	Пусть $E = \{x \in G : f(x) \notin C^0, m(E) = 0\}$.
+	Тогда $\forall \varepsilon > 0$ существует множество $A$:
+	\begin{itemize}
+		\item $A$ --- открытое, ИЖ (измеримое по Жордану).
+		\item $E \subset A$.
+		\item $m(A) < \frac{\varepsilon}{4M}$, где $M = \sup_{x \in G} |f(x)|$.
+	\end{itemize}
+	
+	Рассмотрим множество $G \setminus A$. Это множество замкнутое и ограниченное (так как $G$ --- компакт, $A$ --- открытое).
+	$f(x) \in C^0(G \setminus A) \Rightarrow f(x) \in In(G \setminus A)$.
+	Следовательно, для $\forall \varepsilon > 0$ существует разбиение $\{G_1, G_2, \dots, G_N\} = T'_{G \setminus A}$ такое, что:
+	\begin{equation*}
+		S'_{T'} - s'_{T'} = \sum_{k=1}^N (M_k - m_k) m(G_k) < \frac{\varepsilon}{2}.
+	\end{equation*}
+	
+	Рассмотрим разбиение всего множества $G$: $T_G = \{G_1, G_2, \dots, G_N\} \cup \{A \cap G\}$.
+	(Если $A$ не связное, разбиваем его на части, но суммарная мера мала).
+	
+	Тогда разность сумм Дарбу для всего $G$:
+	\begin{equation*}
+		S_T - s_T = \underbrace{(M_A - m_A) m(A \cap G)}_{\text{по } A} + \underbrace{\sum_{k=1}^N (M_k - m_k) m(G_k)}_{\text{по } G \setminus A}.
+	\end{equation*}
+	
+	Оценим первое слагаемое:
+	\begin{equation*}
+		(M_A - m_A) m(A \cap G) \le 2M \cdot m(A) < 2M \cdot \frac{\varepsilon}{4M} = \frac{\varepsilon}{2}.
+	\end{equation*}
+	(Так как колебание функции не превышает $2M$).
+	
+	Оценим второе слагаемое (по построению):
+	\begin{equation*}
+		\sum_{k=1}^N (M_k - m_k) m(G_k) < \frac{\varepsilon}{2}.
+	\end{equation*}
+	
+	Итого:
+	\begin{equation*}
+		S_T - s_T < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+	\end{equation*}
+	Так как $\varepsilon$ --- произвольное ($\forall$), то $f(x) \in In(G)$.
+\end{proof}
+
+\begin{property}[NB]
+	Можно не накладывать ограничение <<$G$ --- компакт>>.
+	Пусть:
+	\begin{enumerate}
+		\item $G$ --- ИЖ (по критерию: $G$ ограничено, $m(\partial G) = 0$).
+		\item $f(x)$ ограничена на $G$.
+		\item Множество разрывов $E$ имеет меру нуль ($m(E) = 0$).
+	\end{enumerate}
+	
+	Так как $G$ --- ИЖ, то $\overline{G} = G \cup \partial G$ --- ИЖ компакт.
+	$\overline{G}$ --- ИЖ + компакт в $\mathbb{R}^n$.
+	
+	Определим функцию $\tilde{f}(x)$ на $\overline{G}$:
+	\begin{equation*}
+		\tilde{f}(x) = 
+		\begin{cases}
+			f(x), & x \in G \\
+			0, & x \in \partial G
+		\end{cases}
+	\end{equation*}
+	Множество точек разрыва $\tilde{E} = \{x \in \overline{G} : \tilde{f}(x) \notin C^0\}$.
+	Тогда $\tilde{E} \subset (E \cup \partial G)$.
+	Так как $m(\tilde{E}) = 0$ (так как $m(E \cup \partial G) = 0$), то $\tilde{f}(x) \in In(\overline{G})$.
+	Следовательно, $f(x) \in In(G)$, так как $G \subset \overline{G}$.
+\end{property}

@@ -1,0 +1,86 @@
+\section{Условия независимости криволинейного интеграла II рода от пути интегрирования}
+
+\subsection{Основные эквивалентности}
+
+\begin{theorem}
+	Пусть функции $P(x, y), Q(x, y) \in C^1(G)$, где $G$ — область в $\mathbb{R}^2$.
+	Следующие три утверждения эквивалентны:
+	\begin{enumerate}
+		\item Для любого замкнутого кусочно-гладкого контура $L \subset G$ выполняется:
+		$$ \oint_L P dx + Q dy = 0. $$
+		\item Для любых двух фиксированных точек $A, B \in G$ интеграл $\int_{AB} P dx + Q dy$ не зависит от пути интегрирования (то есть от кривой, соединяющей точки $A$ и $B$ и лежащей в области $G$).
+		\item Поле $\vec{F} = (P(x, y), Q(x, y))$ — \textbf{потенциально}, то есть выражение $P dx + Q dy$ является полным дифференциалом некоторой функции $u(x, y)$ (потенциала):
+		$$ P dx + Q dy = du, $$
+		и для любой кусочно-гладкой кривой $AB \subset G$:
+		$$ \int_{AB} P dx + Q dy = u(B) - u(A). $$
+	\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Для односвязной области]
+	Если область $G$ — \textbf{односвязная} и $P, Q \in C^1(G)$, то условия (1), (2), (3) эквивалентны условию (4):
+	$$ \frac{\partial P}{\partial y} = \frac{\partial Q}{\partial x} \quad \text{в области } G. $$
+\end{theorem}
+
+\subsection{Доказательство}
+
+Доказательство проведем по схеме: $1 \to 2$, $2 \to 3$, $3 \to 1$ (или $3 \to 4 \to 1$).
+
+\begin{proof}
+	\textbf{1) Импликация $1 \to 2$.}
+	Пусть условие (1) выполнено. Рассмотрим две точки $A$ и $B$ и два различных пути $ACB$ и $ADB$, соединяющих их в $G$.
+	Образуем замкнутый контур $L = ACBDA$. По условию (1):
+	$$ \oint_L P dx + Q dy = \int_{ACB} + \int_{BDA} = 0. $$
+	Так как $\int_{BDA} = -\int_{ADB}$, получаем:
+	$$ \int_{ACB} - \int_{ADB} = 0 \Rightarrow \int_{ACB} = \int_{ADB}. $$
+	Следовательно, интеграл не зависит от пути.
+	
+	\textbf{2) Импликация $2 \to 3$.}
+	Пусть интеграл не зависит от пути. Зафиксируем точку $M_0(x_0, y_0) \in G$.
+	Пусть $M(x, y)$ — любая точка. Определим функцию $u(x, y)$:
+	$$ u(x, y) = \int_{M_0 M} P dx + Q dy. $$
+	Докажем, что $du = P dx + Q dy$, то есть $\frac{\partial u}{\partial x} = P(x, y)$ и $\frac{\partial u}{\partial y} = Q(x, y)$.
+	
+	Рассмотрим приращение $\Delta u$ по $x$. Пусть точка $M_1$ имеет координаты $(x+\Delta x, y)$, где $\Delta x$ достаточно мало, чтобы отрезок $MM_1$ лежал в $G$ (так как $G$ — открытое).
+	В силу независимости от пути, выберем путь от $M_0$ к $M_1$ проходящим через $M$: $M_0 \to M \to M_1$.
+	$$ \Delta_x u = u(x+\Delta x, y) - u(x, y) = \int_{M_0 M_1} - \int_{M_0 M} = \int_{M M_1} (P dx + Q dy). $$
+	На отрезке $MM_1$: $dy = 0$, $y = \text{const}$.
+	$$ \Delta_x u = \int_x^{x+\Delta x} P(\xi, y) d\xi. $$
+	По теореме о среднем для определенного интеграла: $\exists \theta \in (0, 1)$ такое, что
+	$$ \Delta_x u = P(x + \theta \Delta x, y) \cdot \Delta x. $$
+	Тогда
+	$$ \frac{\partial u}{\partial x}(M) = \lim_{\Delta x \to 0} \frac{\Delta_x u}{\Delta x} = \lim_{\Delta x \to 0} P(x + \theta \Delta x, y) = P(x, y) \quad (\text{т.к. } P \in C^0). $$
+	Аналогично доказывается, что $\frac{\partial u}{\partial y} = Q(x, y)$.
+	Таким образом, $du = P dx + Q dy$.
+	И для кривой $AB$: $\int_{AB} du = u(B) - u(A)$.
+	
+	\textbf{3) Импликация $3 \to 1$.}
+	Пусть $P dx + Q dy = du$. Для замкнутого контура $L$ начало $A$ и конец $B$ совпадают ($A=B$).
+	$$ \oint_L P dx + Q dy = u(A) - u(A) = 0. $$
+	
+	\textbf{4) Связь с условием (4) ($3 \to 4$).}
+	Пусть выполнено (3), то есть $\exists u(x,y)$: $\frac{\partial u}{\partial x} = P$, $\frac{\partial u}{\partial y} = Q$.
+	Так как $P, Q \in C^1(G)$, то $u(x,y) \in C^2(G)$.
+	По теореме Шварца о смешанных производных:
+	$$ \frac{\partial^2 u}{\partial y \partial x} = \frac{\partial^2 u}{\partial x \partial y} \Rightarrow \frac{\partial P}{\partial y} = \frac{\partial Q}{\partial x}. $$
+	
+	\textbf{5) Импликация $4 \to 1$ (только для односвязной области).}
+	Пусть выполнено (4): $\frac{\partial P}{\partial y} = \frac{\partial Q}{\partial x}$ в $G$, и $G$ — односвязная область.
+	Пусть $L$ — произвольный замкнутый контур в $G$. Так как $G$ односвязна, то область $D$, ограниченная $L$, целиком лежит в $G$ ($D \subset G$).
+	Применим формулу Грина:
+	$$ \oint_L P dx + Q dy = \iint_D \left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right) dx dy = \iint_D 0 \, dx dy = 0. $$
+	Таким образом, условие (1) выполнено.
+\end{proof}
+
+\subsection{Восстановление потенциала}
+
+Если условия выполнены, потенциал $u(x, y)$ можно найти по формуле:
+$$ u(x, y) = \int_{x_0}^x P(\xi, y_0) d\xi + \int_{y_0}^y Q(x, \eta) d\eta + C, $$
+интегрируя по ломаной, звенья которой параллельны осям координат (при условии, что ломаная лежит в $G$).
+
+\begin{example}
+	Найти $u(x, y)$, если $du = 2xy dx + x^2 dy$.
+	Здесь $P = 2xy, Q = x^2$.
+	Проверка условия: $\frac{\partial P}{\partial y} = 2x$, $\frac{\partial Q}{\partial x} = 2x$. Равны.
+	$$ u(x, y) = \int_0^x 2\xi \cdot 0 \, d\xi + \int_0^y x^2 d\eta = 0 + x^2 y = x^2 y. $$
+	(Интегрировали от точки $(0,0)$ до $(x,y)$ по пути $(0,0) \to (x,0) \to (x,y)$).
+\end{example}

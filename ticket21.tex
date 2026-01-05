@@ -1,0 +1,77 @@
+\section{Свойства множества жордановой меры нуль}
+
+% Основано на странице 31 (низ) и 32 (верх) рукописи
+
+\begin{property}
+	Если выполнены условия:
+	\begin{enumerate}
+		\item $E \subset \mathbb{R}^n$;
+		\item $\forall \varepsilon > 0 \ \exists B(\varepsilon) = B_\varepsilon$ (клеточное множество) такое, что:
+		\begin{equation*}
+			\begin{cases}
+				E \subset B_\varepsilon \\
+				m(B_\varepsilon) < \varepsilon
+			\end{cases}
+		\end{equation*}
+	\end{enumerate}
+	то $m(E) = 0$.
+\end{property}
+
+\begin{proof}
+	Пусть $B_\varepsilon$ --- клеточное множество, покрывающее $E$, с мерой меньше $\varepsilon$ ($B_\varepsilon$ <<достаточно мало>>).
+	Возьмем $A = \emptyset$ (пустое множество является клеточным).
+	Тогда:
+	\begin{equation*}
+		\begin{cases}
+			A \subset E \subset B \\
+			m(B) - m(A) = m(B) < \varepsilon
+		\end{cases}
+	\end{equation*}
+	Следовательно, $E$ --- измеримое по Жордану множество.
+	Так как $\varepsilon \to 0$, то $m(E) = 0$.
+\end{proof}
+
+\begin{definition}
+	Множество $E$, удовлетворяющее условиям:
+	\begin{enumerate}
+		\item $E \subset \mathbb{R}^n$;
+		\item $\forall \varepsilon > 0 \ \exists B = B(\varepsilon) = B_\varepsilon$ (клеточное) : $E \subset B$ и $m(B) < \varepsilon$;
+	\end{enumerate}
+	называют \textit{множеством меры нуль}.
+\end{definition}
+
+\begin{property}[NB]
+	Множество меры нуль можно поместить в клеточное множество сколь угодно малой меры.
+\end{property}
+
+\begin{property}
+	Пусть $E_1, E_2 : m(E_1) = 0, m(E_2) = 0$. Тогда $E = E_1 \cup E_2$ --- множество меры нуль.
+\end{property}
+
+\begin{proof}
+	Так как $m(E_1) = m(E_2) = 0$, то $\forall \varepsilon > 0$ существуют клеточные множества $B_1(\varepsilon), B_2(\varepsilon)$ такие, что:
+	\begin{equation*}
+		E_1 \subset B_1, \ E_2 \subset B_2, \quad m(B_1) < \varepsilon, \ m(B_2) < \varepsilon.
+	\end{equation*}
+	Пусть $B = B_1 \cup B_2$ --- клеточное множество (объединение клеточных множеств есть клеточное множество).
+	Тогда $E_1 \cup E_2 \subset B_1 \cup B_2$.
+	Оценим меру:
+	\begin{equation*}
+		m(B_1 \cup B_2) \le m(B_1) + m(B_2) < \varepsilon + \varepsilon = \tilde{\varepsilon}.
+	\end{equation*}
+	Следовательно, $m(E_1 \cup E_2) = 0$.
+\end{proof}
+
+\begin{property}[NB]
+	\begin{equation*}
+		m\left(\bigcup_{i=1}^n E_i\right) = 0, \quad \text{где } m(E_i) = 0 \quad \forall i=\overline{1,n}.
+	\end{equation*}
+\end{property}
+
+\begin{property}
+	Подмножество множества меры нуль есть множество меры нуль.
+\end{property}
+
+\begin{proof}
+	Пусть $E' \subset E$ и $m(E) = 0$. Тогда очевидно $m(E') = 0$.
+\end{proof}

@@ -1,0 +1,120 @@
+\section{Дифференциал. Геометрический и физический смысл частных производных. Свойство инвариантности формы первого дифференциала функции нескольких переменных. Правила дифференцирования. Формула конечных приращений Лагранжа}
+
+\subsection{Дифференциал функции нескольких переменных}
+
+\begin{definition}
+	Пусть $f(x) \in \mathcal{D}'(x^0)$, то есть функция дифференцируема в точке $x^0$. Тогда приращение функции представимо в виде:
+	\[
+	\Delta f(x^0) = f(x) - f(x^0) = \sum_{i=1}^n \frac{\partial f}{\partial x_i}(x^0) \Delta x_i + o(\rho(x, x^0)), \quad x \to x^0.
+	\]
+	Линейная относительно $\Delta x_i$ часть приращения называется \textbf{дифференциалом} функции $f(x)$ в точке $x^0$ и обозначается $df(x^0)$.
+\end{definition}
+
+Если зафиксировать $dx_i = \Delta x_i = x_i - x_i^0$ (дифференциалы независимых переменных), то:
+\[
+df(x^0) = \sum_{i=1}^n \frac{\partial f}{\partial x_i}(x^0) dx_i.
+\]
+
+Приближенное равенство:
+\[
+\Delta f(x^0) \approx df(x^0) \quad \text{при } x \to x^0.
+\]
+
+\subsection{Смысл частных производных}
+
+Напомним определение частной производной (по стр. 13):
+\[
+\frac{\partial f}{\partial x_i}(x^0) = \lim_{\Delta x_i \to 0} \frac{f(x_1^0, \dots, x_i^0 + \Delta x_i, \dots, x_n^0) - f(x_1^0, \dots, x_n^0)}{\Delta x_i}.
+\]
+
+\begin{enumerate}
+	\item \textbf{Геометрический смысл:} 
+	Частная производная $\frac{\partial f}{\partial x_i}(x^0)$ равна тангенсу угла наклона касательной к кривой, полученной в сечении графика функции $z = f(x_1, \dots, x_n)$ плоскостью, проходящей через точку $x^0$ параллельно оси $Ox_i$ и оси $Oz$ (при фиксированных остальных координатах).
+	
+	\item \textbf{Физический смысл:} 
+	Скорость изменения величины $f$ в направлении оси $Ox_i$ при неизменных значениях остальных переменных.
+\end{enumerate}
+
+\subsection{Свойство инвариантности формы первого дифференциала}
+
+\begin{theorem}[Инвариантность формы первого дифференциала]
+	Форма первого дифференциала инвариантна относительно замены переменных.
+	
+	Пусть $f(y_1, \dots, y_m) \in \mathcal{D}'(y^0)$, где $y^0 = (\varphi_1(x^0), \dots, \varphi_m(x^0))$.
+	Пусть $y_j = \varphi_j(x)$, где $\varphi_j(x) \in \mathcal{D}'(x^0)$, $j=\overline{1,m}$.
+	
+	Рассмотрим сложную функцию $\Phi(x) = f(\varphi_1(x), \dots, \varphi_m(x))$. Тогда $\Phi(x) \in \mathcal{D}'(x^0)$ и:
+	\[
+	d\Phi(x^0) = \sum_{j=1}^m \frac{\partial f}{\partial y_j}(y^0) dy_j(x^0).
+	\]
+\end{theorem}
+
+\begin{proof}
+	По правилу дифференцирования сложной функции:
+	\[
+	\frac{\partial \Phi}{\partial x_i}(x^0) = \sum_{j=1}^m \frac{\partial f}{\partial y_j}(y^0) \frac{\partial \varphi_j}{\partial x_i}(x^0).
+	\]
+	Запишем дифференциал функции $\Phi(x)$:
+	\[
+	d\Phi(x) = \sum_{i=1}^n \frac{\partial \Phi}{\partial x_i} dx_i = \sum_{i=1}^n \left( \sum_{j=1}^m \frac{\partial f}{\partial y_j}(y^0) \frac{\partial \varphi_j}{\partial x_i}(x^0) \right) dx_i = 
+	\]
+	Меняем порядок суммирования:
+	\[
+	= \sum_{j=1}^m \frac{\partial f}{\partial y_j}(y^0) \left( \underbrace{\sum_{i=1}^n \frac{\partial \varphi_j}{\partial x_i}(x^0) dx_i}_{dy_j(x^0)} \right) = \sum_{j=1}^m \frac{\partial f}{\partial y_j}(y^0) dy_j(x^0).
+	\]
+\end{proof}
+
+\textbf{Вывод:} Форма $I$-го дифференциала инвариантна относительно замены переменных:
+\[
+df(x) = \sum \frac{\partial f}{\partial x_i} dx_i,
+\]
+где $dx_i$ могут быть как дифференциалами независимых переменных, так и дифференциалами функций (если $x_i$ зависят от других переменных).
+
+\subsection{Правила дифференцирования}
+
+Пусть $u, v$ — дифференцируемые функции.
+\begin{enumerate}
+	\item $d(u \pm v) = du \pm dv$
+	\item $d(u \cdot v) = v \, du + u \, dv$
+	\item $d\left(\frac{u}{v}\right) = \frac{v \, du - u \, dv}{v^2}, \quad v \neq 0$
+\end{enumerate}
+
+\subsection{Формула конечных приращений Лагранжа}
+
+\begin{theorem}
+	Пусть $f(x) \in \mathcal{D}'(G)$, $G \subset \mathbb{R}^n$, $G$ — выпуклое множество.
+	Тогда для $\forall a, b \in G \exists \theta \in (0,1)$:
+	\[
+	f(b) - f(a) = \sum_{i=1}^n \frac{\partial f}{\partial x_i}(a + \theta(b-a)) \cdot (b_i - a_i).
+	\]
+\end{theorem}
+
+\begin{proof}
+	Пусть $a, b \in G$. Так как $G$ — выпуклое, то отрезок $[a,b] \subset G$:
+	\[
+	[a,b] = \{ x \in G : x_i = a_i + t(b_i - a_i), \, t \in [0,1] \}.
+	\]
+	Определим вспомогательную функцию одной переменной:
+	\[
+	\psi(t) = f(a + t(b-a)), \quad t \in [0,1].
+	\]
+	Заметим, что:
+	\begin{itemize}
+		\item $\psi(0) = f(a)$,
+		\item $\psi(1) = f(b)$,
+		\item $\psi(t) \in \mathcal{D}'([0,1])$ (как суперпозиция дифференцируемых функций) и удовлетворяет условиям теоремы Лагранжа для функции одной переменной.
+	\end{itemize}
+	Следовательно, $\exists \theta \in (0,1)$:
+	\[
+	\psi(1) - \psi(0) = \psi'(\theta).
+	\]
+	Найдем производную $\psi'(t)$ по правилу дифференцирования сложной функции:
+	\[
+	\psi'(t) = \sum_{i=1}^n \frac{\partial f}{\partial x_i}(a + t(b-a)) \cdot (b_i - a_i).
+	\]
+	Подставим $t = \theta$:
+	\[
+	f(b) - f(a) = \sum_{i=1}^n \frac{\partial f}{\partial x_i}(a + \theta(b-a)) (b_i - a_i).
+	\]
+	Обозначив $\xi = a + \theta(b-a)$, получим $f(b) - f(a) = \sum_{i=1}^n \frac{\partial f}{\partial x_i}(\xi)(b_i - a_i)$.
+\end{proof}

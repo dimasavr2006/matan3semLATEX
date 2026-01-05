@@ -1,0 +1,90 @@
+\section{Потенциальные векторные поля. Безвихревые векторные поля. Понятие поверхностно-односвязной области. Необходимое условие и критерий потенциальности}
+
+\subsection{Определения}
+
+Пусть векторное поле $\bar{a}(M) \in C^1(G)$, где $G \subset \mathbb{R}^3$ --- область.
+
+\begin{definition}
+	Поле $\bar{a}$ называется \textbf{потенциальным}, если существует скалярная функция $U(M)$ (потенциал), такая что:
+	\[
+	\bar{a} = \text{grad}\,U.
+	\]
+	В координатах, если $\bar{a} = (P, Q, R)$:
+	\[
+	P(x,y,z) = \frac{\partial U}{\partial x}, \quad Q(x,y,z) = \frac{\partial U}{\partial y}, \quad R(x,y,z) = \frac{\partial U}{\partial z}.
+	\]
+\end{definition}
+
+\begin{definition}
+	Пусть $\bar{a}(M) \in C^1(G)$. Поле $\bar{a}$ называется \textbf{безвихревым}, если в области $G$:
+	\[
+	\text{rot}\,\bar{a} = \bar{0}.
+	\]
+\end{definition}
+
+\subsection{Эквивалентность условий потенциальности}
+
+\begin{theorem}
+	Пусть $\bar{a}(M) \in C^0(G \subset \mathbb{R}^3)$. Следующие условия эквивалентны:
+	\begin{enumerate}
+		\item Циркуляция по любому замкнутому контуру (ломаной) равна нулю:
+		\[
+		\oint_L Pdx + Qdy + Rdz = 0, \quad \forall L \subset G.
+		\]
+		\item Криволинейный интеграл не зависит от пути интегрирования:
+		\[
+		\int_{AB} Pdx + Qdy + Rdz \quad \text{не зависит от пути}.
+		\]
+		\item Поле $\bar{a}$ потенциально (существует $U(M): dU = (\bar{a}, d\bar{r})$).
+	\end{enumerate}
+\end{theorem}
+
+\subsection{Поверхностно-односвязная область}
+
+\begin{definition}
+	Область $G$ называется \textbf{поверхностно-односвязной} (ПОО), если на любой простой кусочно-гладкий контур, лежащий в $G$, можно натянуть кусочно-гладкую поверхность $\Sigma \subset G$.
+\end{definition}
+
+\subsection{Критерий потенциальности поля}
+
+\begin{theorem}
+	Пусть $\bar{a} \in C^1(G)$.
+	\begin{itemize}
+		\item Для того чтобы $\bar{a}$ было потенциальным, \textbf{необходимо}, чтобы оно было безвихревым ($\text{rot}\,\bar{a} = \bar{0}$).
+		\item Для случая, когда $G$ --- поверхностно-односвязная область (ПОО), это условие является и \textbf{достаточным}.
+	\end{itemize}
+\end{theorem}
+
+\begin{proof}
+	\textbf{1. Необходимость.}
+	Дано: $\bar{a} = \nabla U$ (поле потенциально).
+	Доказать: $\text{rot}\,\bar{a} = \bar{0}$.
+	
+	Имеем $\bar{a} = \left( \frac{\partial U}{\partial x}, \frac{\partial U}{\partial y}, \frac{\partial U}{\partial z} \right)$. Вычислим ротор:
+	\[
+	\text{rot}\,\bar{a} = \text{rot}(\text{grad}\,U) = \left| \begin{matrix} \bar{i} & \bar{j} & \bar{k} \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ \frac{\partial U}{\partial x} & \frac{\partial U}{\partial y} & \frac{\partial U}{\partial z} \end{matrix} \right| =
+	\]
+	\[
+	= \bar{i} \left( \frac{\partial^2 U}{\partial y \partial z} - \frac{\partial^2 U}{\partial z \partial y} \right) - \bar{j} \left( \frac{\partial^2 U}{\partial x \partial z} - \frac{\partial^2 U}{\partial z \partial x} \right) + \bar{k} \left( \frac{\partial^2 U}{\partial x \partial y} - \frac{\partial^2 U}{\partial y \partial x} \right).
+	\]
+	Так как $U \in C^2$ (или $\bar{a} \in C^1$), смешанные производные равны, следовательно:
+	\[
+	\text{rot}\,\bar{a} = \bar{0}.
+	\]
+	
+	\textbf{2. Достаточность.}
+	Дано: $\text{rot}\,\bar{a} = \bar{0}$ в $G$, где $G$ --- поверхностно-односвязная область.
+	
+	Пусть $L \subset G$ --- произвольный замкнутый простой контур. Так как $G$ --- ПОО, на контур $L$ можно натянуть поверхность $\Sigma \subset G$.
+	По формуле Стокса:
+	\[
+	\oint_L (\bar{a}, d\bar{r}) = \iint_{\Sigma} (\text{rot}\,\bar{a}, \bar{n}) \, dS.
+	\]
+	Так как по условию $\text{rot}\,\bar{a} = \bar{0}$, то:
+	\[
+	\iint_{\Sigma} (\bar{0}, \bar{n}) \, dS = 0 \implies \oint_L (\bar{a}, d\bar{r}) = 0.
+	\]
+	Циркуляция по любому замкнутому контуру равна нулю. Из теоремы об эквивалентности условий следует, что поле $\bar{a}$ потенциально (существует потенциал $U(M)$).
+	
+	Для сложного контура (не являющегося простым) доказательство проводится методом индукции по числу звеньев ломаной (разбиением на простые циклы), как это делалось в случае формулы Грина, или сведением к простым контурам.
+\end{proof}

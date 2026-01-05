@@ -1,0 +1,109 @@
+\section{Сведение кратных интегралов к повторным (прямоугольник)}
+
+% Основано на странице 38 (низ) и странице 39 рукописи
+
+\begin{theorem}
+	Пусть выполняются условия:
+	\begin{enumerate}
+		\item $f(x,y) \in In(\Pi)$, где $\Pi = \{(x,y) : a \le x \le b, \ c \le y \le d\}$.
+		\item Для каждого фиксированного $x \in [a,b]$ существует интеграл $I(x) = \int_c^d f(x,y) \, dy$.
+	\end{enumerate}
+	Тогда:
+	\begin{enumerate}
+		\item[(I)] Функция $I(x) \in In([a,b])$.
+		\item[(II)] Справедлива формула:
+		\begin{equation*}
+			\iint_\Pi f(x,y) \, dx dy = \int_a^b dx \int_c^d f(x,y) \, dy.
+		\end{equation*}
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	Рассмотрим разбиение отрезка $[a,b]$ точками: $a = x_0 < x_1 < \dots < x_n = b$.
+	И разбиение отрезка $[c,d]$ точками: $c = y_0 < y_1 < \dots < y_m = d$.
+	
+	Получаем разбиение прямоугольника $\Pi$ на малые прямоугольники $\Pi_{ij}$:
+	\begin{equation*}
+		\Pi = \bigcup_{i=1}^n \bigcup_{j=1}^m \Pi_{ij}, \quad \text{где } \Pi_{ij} = \{(x,y) : x \in [x_{i-1}, x_i], y \in [y_{j-1}, y_j]\}.
+	\end{equation*}
+	
+	Построим суммы Дарбу.
+	Пусть $M_{ij} = \sup_{(x,y) \in \Pi_{ij}} f(x,y)$, $m_{ij} = \inf_{(x,y) \in \Pi_{ij}} f(x,y)$.
+	
+	Так как интеграл $\int_c^d f(x,y) dy$ существует $\forall x \in [a,b]$, то при $x \in [x_{i-1}, x_i]$:
+	\begin{equation*}
+		m_{ij} \Delta y_j \le \int_{y_{j-1}}^{y_j} f(x,y) dy \le M_{ij} \Delta y_j, \quad \text{где } \Delta y_j = y_j - y_{j-1}.
+	\end{equation*}
+	
+	Суммируя по $j$ (от 1 до $m$):
+	\begin{equation*}
+		\sum_{j=1}^m m_{ij} \Delta y_j \le \int_c^d f(x,y) dy \le \sum_{j=1}^m M_{ij} \Delta y_j. \quad (*)
+	\end{equation*}
+	
+	Введем обозначение: $I(x) = \int_c^d f(x,y) dy$.
+	Пусть $M_i = \sup_{x \in [x_{i-1}, x_i]} I(x)$, $m_i = \inf_{x \in [x_{i-1}, x_i]} I(x)$.
+	
+	Из $(*)$ следует, что для любого $x \in [x_{i-1}, x_i]$:
+	\begin{equation*}
+		\sum_{j=1}^m m_{ij} \Delta y_j \le m_i \le M_i \le \sum_{j=1}^m M_{ij} \Delta y_j.
+	\end{equation*}
+	
+	Умножим на $\Delta x_i$ и просуммируем по $i$ (от 1 до $n$):
+	\begin{equation*}
+		0 \le \sum_{i=1}^n (M_i - m_i) \Delta x_i \le \sum_{i=1}^n \sum_{j=1}^m (M_{ij} - m_{ij}) m(\Pi_{ij}).
+	\end{equation*}
+	
+	Правая часть есть разность верхней и нижней сумм Дарбу для двойного интеграла: $\overline{S}_T(f, \Pi) - \underline{S}_T(f, \Pi)$.
+	Так как $f(x,y)$ интегрируема в $\Pi$, то при мелкости разбиения $\lambda(T) \to 0$ эта разность стремится к 0.
+	
+	Следовательно:
+	\begin{equation*}
+		\sum_{i=1}^n (M_i - m_i) \Delta x_i \xrightarrow{\max |\Delta x_i| \to 0} 0 \implies I(x) \in In([a,b]).
+	\end{equation*}
+	Это доказывает пункт (I). Значит, существует $\int_a^b I(x) dx = \int_a^b \left( \int_c^d f(x,y) dy \right) dx$.
+	
+	Теперь докажем равенство (II).
+	Умножим неравенство:
+	\begin{equation*}
+		\sum_{j=1}^m m_{ij} \Delta y_j \Delta x_i \le \int_{x_{i-1}}^{x_i} dx \int_c^d f(x,y) dy \le \sum_{j=1}^m M_{ij} \Delta y_j \Delta x_i.
+	\end{equation*}
+	(Здесь мы проинтегрировали оценку $(*)$ по $x$ на отрезке $[x_{i-1}, x_i]$, *домножили на $\Delta x_i$ в смысле интегральной суммы*).
+	
+	Суммируя по $i$:
+	\begin{equation*}
+		\underline{S}_T \le \int_a^b dx \int_c^d f(x,y) dy \le \overline{S}_T.
+	\end{equation*}
+	
+	Также для двойного интеграла:
+	\begin{equation*}
+		\underline{S}_T \le \iint_\Pi f(x,y) dx dy \le \overline{S}_T.
+	\end{equation*}
+	
+	Разность $\overline{S}_T - \underline{S}_T < \varepsilon$.
+	Следовательно:
+	\begin{equation*}
+		0 \le \left| \iint_\Pi f(x,y) dx dy - \int_a^b dx \int_c^d f(x,y) dy \right| \le \overline{S}_T - \underline{S}_T < \varepsilon.
+	\end{equation*}
+	
+	Так как $\varepsilon$ произвольно ($\forall$), то:
+	\begin{equation*}
+		\iint_\Pi f(x,y) dx dy = \int_a^b dx \int_c^d f(x,y) dy.
+	\end{equation*}
+\end{proof}
+
+\begin{property}[Следствие 1]
+	Если:
+	\begin{enumerate}
+		\item Существует $\iint_\Pi f(x,y) dx dy$.
+		\item $\forall x \in [a,b] \ \exists \int_c^d f(x,y) dy$.
+		\item $\forall y \in [c,d] \ \exists \int_a^b f(x,y) dx$.
+	\end{enumerate}
+	То:
+	\begin{equation*}
+		\iint_\Pi f(x,y) dx dy = \int_a^b dx \int_c^d f(x,y) dy = \int_c^d dy \int_a^b f(x,y) dx. \quad (**)
+	\end{equation*}
+\end{property}
+
+\begin{property}[Следствие 2]
+	Если $f(x,y) \in C^0(\Pi)$, то условия 1-3 (из следствия 1) выполняются и равенство $(**)$ справедливо.
+\end{property}

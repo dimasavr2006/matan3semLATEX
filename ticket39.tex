@@ -1,0 +1,55 @@
+\section{Криволинейный интеграл второго рода}
+
+\subsection*{Определение}
+Пусть:
+\begin{enumerate}
+	\item $G \subset \mathbb{R}^3$ — область. В $G$ задано векторное поле $\vec{F}(x,y,z) = (P, Q, R)$, где функции $P, Q, R \in C^0(G)$.
+	\item $\Gamma \subset G$ — ориентированная гладкая кривая, заданная параметрически:
+	$$ \Gamma = \{\vec{r} = \vec{r}(t), \, \alpha \le t \le \beta\}. $$
+	Вектор $\vec{r}'(t)$ задает направление касательной, согласованное с ориентацией кривой.
+\end{enumerate}
+
+Интеграл
+$$ \int_{\alpha}^{\beta} \left( \vec{F}(x(t), y(t), z(t)), \vec{r}'(t) \right) \, dt $$
+называется \textbf{криволинейным интегралом II рода} от векторного поля $\vec{F}$ по ориентированной кривой $\Gamma$.
+
+Обозначение:
+$$ \int_{\Gamma} (\vec{F}, d\vec{r}) = \int_{\Gamma} P\,dx + Q\,dy + R\,dz. $$
+
+Раскрывая скалярное произведение $(\vec{F}, \vec{r}') = P x' + Q y' + R z'$, получаем формулу вычисления:
+$$ \int_{\Gamma} P\,dx + Q\,dy + R\,dz = \int_{\alpha}^{\beta} \left[ P(\dots) x'(t) + Q(\dots) y'(t) + R(\dots) z'(t) \right] \, dt. $$
+
+\subsection*{Свойства}
+
+\begin{property}[Независимость от параметризации]
+	Криволинейный интеграл II рода не зависит от способа параметризации кривой, при условии сохранения ориентации.
+\end{property}
+\begin{proof}
+	Аналогично интегралу I рода. При замене $t = t(\tau)$ с $t'(\tau) > 0$ (сохранение ориентации) пределы интегрирования переходят в $a, b$, а множитель $t'(\tau)$ выходит из дифференциала $d\vec{r} = \vec{r}'(t) dt = \vec{r}'(t(\tau)) t'(\tau) d\tau$.
+\end{proof}
+
+\begin{property}[Зависимость от ориентации]
+	При изменении ориентации кривой на противоположную криволинейный интеграл II рода меняет знак:
+	$$ \int_{\Gamma^-} (\vec{F}, d\vec{r}) = - \int_{\Gamma} (\vec{F}, d\vec{r}). $$
+\end{property}
+\begin{proof}
+	Пусть $\Gamma$ соответствует изменению параметра от $\alpha$ до $\beta$.
+	Кривая $\Gamma^-$ соответствует изменению параметра от $\beta$ до $\alpha$ (или замене $t = \alpha + \beta - \tau$).
+	Пределы интегрирования меняются местами $\int_{\beta}^{\alpha} = - \int_{\alpha}^{\beta}$.
+\end{proof}
+
+\begin{property}[Аддитивность]
+	$$ \int_{\Gamma_1 \cup \Gamma_2} (\vec{F}, d\vec{r}) = \int_{\Gamma_1} (\vec{F}, d\vec{r}) + \int_{\Gamma_2} (\vec{F}, d\vec{r}), $$
+	при условии согласованной ориентации.
+\end{property}
+
+\subsection*{Механический смысл (Работа силы)}
+Пусть материальная точка $M$ движется вдоль кривой $\Gamma$ под действием переменной силы $\vec{F}(x,y,z)$.
+Элементарная работа силы на малом перемещении $d\vec{r}$ равна скалярному произведению:
+$$ dA = (\vec{F}, d\vec{r}) = |\vec{F}| \cdot |d\vec{r}| \cdot \cos \varphi = F_{\tau} dl. $$
+Полная работа силы по перемещению точки вдоль кривой $\Gamma$ от начала до конца равна криволинейному интегралу II рода:
+$$ A = \int_{\Gamma} (\vec{F}, d\vec{r}) = \int_{\Gamma} P\,dx + Q\,dy + R\,dz. $$
+
+\textit{Связь с КИ-I:}
+$$ \int_{\Gamma} P\,dx + Q\,dy + R\,dz = \int_{\Gamma} (P \cos \alpha + Q \cos \beta + R \cos \gamma) \, dl = \int_{\Gamma} F_{\tau} \, dl, $$
+где $(\cos \alpha, \cos \beta, \cos \gamma)$ — направляющие косинусы касательного вектора $\vec{\tau}$.

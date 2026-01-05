@@ -1,0 +1,67 @@
+\section{Замена переменных в кратном интеграле}
+
+\subsection*{Отображение и его свойства}
+Рассмотрим ограниченную область $G \subset \mathbb{R}^n$ и отображение $F: G \to \mathbb{R}^n$, задаваемое системой функций:
+$$ \begin{cases}
+	x_1 = \varphi_1(\xi_1, \dots, \xi_n) \\
+	x_2 = \varphi_2(\xi_1, \dots, \xi_n) \\
+	\dots \\
+	x_n = \varphi_n(\xi_1, \dots, \xi_n)
+\end{cases} $$
+Пусть выполнены следующие условия:
+\begin{enumerate}
+	\item Частные производные $\frac{\partial \varphi_i}{\partial \xi_j}$ ограничены в $G$.
+	\item Частные производные $\frac{\partial \varphi_i}{\partial \xi_j}$ равномерно непрерывны в $G$.
+	\item Якобиан отображения $|J(\xi)| \ge \alpha > 0$ для всех $\xi \in G$, где $J(\xi) = \left| \frac{\partial \varphi_i}{\partial \xi_j} \right|$.
+\end{enumerate}
+
+Отображение $F$, удовлетворяющее условиям 1–3 (взаимно однозначное, непрерывно дифференцируемое отображение), обладает важными свойствами:
+\begin{enumerate}
+	\item Пусть $\Gamma \subset G$ — непрерывно дифференцируемая кривая. Тогда ее образ $\widetilde{\Gamma} = F(\Gamma)$ также является непрерывно дифференцируемой кривой (вытекает из формулы производной сложной функции).
+	\item Пусть $\Omega$ — область, такая что $\bar{\Omega} \subset G$. Тогда $\bar{\widetilde{\Omega}} = F(\Omega)$ — также область. Образ границы переходит в границу образа: $F(\partial \Omega) = \partial \widetilde{\Omega}$ (следствие теоремы о непрерывных функциях).
+\end{enumerate}
+
+\begin{lemma}[Геометрический смысл модуля якобиана отображения]
+	Пусть $h > 0$, $\Pi$ — замкнутый квадрат с вершинами в точках $A(\xi_0, \eta_0)$, $B(\xi_0+h, \eta_0)$, $C(\xi_0+h, \eta_0+h)$, $D(\xi_0, \eta_0+h)$.
+	Пусть $\widetilde{\Pi} = F(\Pi)$, и отображение $F: G \to \mathbb{R}^2$ ($G \subset \mathbb{R}^2$) обладает свойствами 1–3.
+	$\Pi$ измеримо по Жордану, и существует предел:
+	$$ \lim_{h \to 0} \frac{m(\widetilde{\Pi})}{h^2} = |J(\xi_0, \eta_0)|, $$
+	причем предел равномерен, то есть:
+	$$ \left| \frac{m(\widetilde{\Pi})}{h^2} - |J(\xi_0, \eta_0)| \right| \xrightarrow[h \to 0]{} 0. $$
+	Более формально: $\forall \varepsilon > 0 \quad \exists \delta(\varepsilon) > 0 : \forall h < \delta$ и $\forall \Pi \subset G$ (со стороной $h$) выполняется:
+	$$ \left| \frac{m(\widetilde{\Pi})}{h^2} - |J(\xi_0, \eta_0)| \right| < \varepsilon. $$
+\end{lemma}
+
+\begin{proof}
+	Покажем, что $\widetilde{\Pi} = F(\Pi)$ — измеримое множество.
+	Согласно свойствам отображения: $\partial \widetilde{\Pi}$ — кусочно-гладкая кривая, следовательно, $m(\partial \widetilde{\Pi}) = 0$. Значит, $\widetilde{\Pi}$ измеримо по Жордану.
+	
+	Пусть точка $E(\xi, \eta)$ достаточно близка к точке $A(\xi_0, \eta_0)$. Отображение $F: G \to \mathbb{R}^2$ можно задать с помощью формулы Тейлора в окрестности точки $A$:
+	$$ \begin{cases}
+		x = x(\xi_0, \eta_0) + \frac{\partial x}{\partial \xi}(\xi_0, \eta_0)(\xi - \xi_0) + \frac{\partial x}{\partial \eta}(\xi_0, \eta_0)(\eta - \eta_0) + o(\rho) \\
+		y = y(\xi_0, \eta_0) + \frac{\partial y}{\partial \xi}(\xi_0, \eta_0)(\xi - \xi_0) + \frac{\partial y}{\partial \eta}(\xi_0, \eta_0)(\eta - \eta_0) + o(\rho)
+	\end{cases} $$
+	Здесь мы использовали формулу Тейлора и отбросили члены порядка $o(\rho(A, E))$ при $\rho(A, E) \to 0$.
+	
+	Линейная часть этого выражения определяет аффинное отображение $F^*: \mathbb{R}^2 \to \mathbb{R}^2$.
+	Из геометрии известно, что образом квадрата $\Pi$ при аффинном отображении является параллелограмм $\Pi^* = F^*(\Pi)$.
+	
+	Площадь образа при аффинном преобразовании связана с площадью прообраза через определитель матрицы преобразования:
+	$$ m(\Pi^*) = m(\Pi) \cdot |\det(a_{ij})|, $$
+	где $\det(a_{ij})$ определяет аффинное преобразование. В нашем случае это якобиан в точке $(\xi_0, \eta_0)$.
+	$$ m(\Pi^*) = h^2 \cdot |J(\xi_0, \eta_0)|. $$
+	
+	Тогда:
+	$$ \lim_{h \to 0} \frac{m(\widetilde{\Pi})}{h^2} = \lim_{h \to 0} \frac{m(\Pi^*) + o(h^2)}{h^2} = |J(\xi_0, \eta_0)|. $$
+	
+	\textit{Замечание 1 (другое доказательство, менее строгое, но красивое):}
+	Площадь параллелограмма $\Pi^*$ можно выразить через векторное произведение векторов, образующих его стороны: $\vec{AB}$ и $\vec{AD}$.
+	$$ m(\Pi^*) = |\vec{\widetilde{A}}\vec{\widetilde{B}} \times \vec{\widetilde{A}}\vec{\widetilde{D}}|. $$
+	Векторы $\vec{\widetilde{A}}\vec{\widetilde{B}}$ и $\vec{\widetilde{A}}\vec{\widetilde{D}}$ можно приближенно выразить через дифференциалы:
+	$$ \vec{\widetilde{A}}\vec{\widetilde{B}} \approx \left( x'_{\xi} h, y'_{\xi} h \right), \quad \vec{\widetilde{A}}\vec{\widetilde{D}} \approx \left( x'_{\eta} h, y'_{\eta} h \right). $$
+	Тогда их векторное произведение (по модулю определителя):
+	$$ m(\Pi^*) \approx \left| \begin{matrix} x'_{\xi} h & y'_{\xi} h \\ x'_{\eta} h & y'_{\eta} h \end{matrix} \right| = h^2 \left| \begin{matrix} x'_{\xi} & y'_{\xi} \\ x'_{\eta} & y'_{\eta} \end{matrix} \right| = h^2 |J(\xi, \eta)|. $$
+	
+	\textit{Замечание 2 (Идея доказательства леммы):}
+	Доказательство основано на том, что при замене криволинейного параллелограмма $\widetilde{\Pi}$ на параллелограмм $\Pi^*$ (полученный из линейной части приращения), площадь изменится на величину, имеющую порядок $o(h^2)$ при $h \to 0$. Это обобщается и на $\mathbb{R}^n$.
+\end{proof}

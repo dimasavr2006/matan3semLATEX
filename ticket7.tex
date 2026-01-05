@@ -1,0 +1,81 @@
+\section{Свойства функций, непрерывных на компакте}
+
+\begin{definition}
+	Функция $f(x)$ называется \textbf{непрерывной на множестве} $M$, если $f(x)$ непрерывна в каждой точке $x \in M$ по множеству $M$.
+	То есть, если для любой предельной точки множества $M$:
+	$$ \lim_{\substack{x \to x^0 \\ x \in M}} f(x) = f(x^0). $$
+\end{definition}
+
+Пусть $K$ — компакт в метрическом пространстве (МП).
+
+\begin{theorem}[Вейерштрасса 1, об ограниченности]
+	Функция $f(x) \in C^0(K)$ ограничена на $K$.
+\end{theorem}
+
+\begin{theorem}[Вейерштрасса 2, о достижении значений]
+	Функция $f(x) \in C^0(K)$ достигает на $K$ своего наибольшего и наименьшего значений.
+\end{theorem}
+
+\subsection{Равномерная непрерывность}
+
+\begin{definition}
+	Функция $f(x)$ называется \textbf{равномерно непрерывной} на $G \subset X$ (МП), если
+	$$ \forall \varepsilon > 0 \quad \exists \delta = \delta(\varepsilon) > 0 : \forall x, x' \in G : \rho(x, x') < \delta \Rightarrow |f(x) - f(x')| < \varepsilon. $$
+\end{definition}
+
+\begin{example}
+	1) $y=x$ — равномерно непрерывна на $\mathbb{R}$.
+	
+	2) $y=x^2$ — неравномерно непрерывна на $(0, \infty)$.
+	
+	Действительно, пусть $\exists \varepsilon_0 = 1$. Для любого $\delta > 0$ возьмем $x_\delta = \frac{1}{\delta}$, $x'_\delta = \frac{1}{\delta} + \frac{\delta}{2}$.
+	Тогда $\rho(x_\delta, x'_\delta) = \frac{\delta}{2} < \delta$, но
+	$$ |f(x'_\delta) - f(x_\delta)| = \left| \left( \frac{1}{\delta} + \frac{\delta}{2} \right)^2 - \frac{1}{\delta^2} \right| = \left| \frac{1}{\delta} \cdot \delta + \frac{\delta^2}{4} \right| = 1 + \frac{\delta^2}{4} \ge 1 = \varepsilon_0. $$
+\end{example}
+
+\begin{theorem}[Кантора]
+	Пусть $K$ — компакт в метрическом пространстве.
+	Если $f(x) \in C^0(K)$, то $f(x)$ равномерно непрерывна на $K$.
+\end{theorem}
+
+\begin{proof}
+	Пусть $f(x) \in C^0(K)$. Предположим противное: $f(x)$ неравномерно непрерывна на $K$.
+	$$ \Rightarrow \exists \varepsilon_0 > 0 : \forall n \in \mathbb{N} \quad \exists x_n, x'_n \in K : \rho(x_n, x'_n) < \frac{1}{n}, \text{ но } |f(x'_n) - f(x_n)| \ge \varepsilon_0 \quad (*). $$
+	
+	Так как $K$ — компакт, то из последовательности $\{x_n\}$ можно выделить подпоследовательность $\{x_{n_k}\}$, которая сходится к точке $x_0 \in K$ ($\{x_{n_k}\} \to x^0 \in K$).
+	
+	Оценим расстояние от $x'_{n_k}$ до $x^0$:
+	$$ 0 \le \rho(x'_{n_k}, x^0) \le \rho(x'_{n_k}, x_{n_k}) + \rho(x_{n_k}, x^0) < \frac{1}{n_k} + \rho(x_{n_k}, x^0). $$
+	При $k \to \infty$ правая часть стремится к 0 (так как $n_k \to \infty$ и $x_{n_k} \to x^0$).
+	Следовательно, $\lim_{k \to \infty} x'_{n_k} = x^0$.
+	
+	Так как $f(x) \in C^0(x^0)$, то
+	$$ \lim_{k \to \infty} f(x_{n_k}) = \lim_{k \to \infty} f(x'_{n_k}) = f(x^0). $$
+	Переходя к пределу в неравенстве $(*)$ для подпоследовательности:
+	$$ \lim_{k \to \infty} |f(x'_{n_k}) - f(x_{n_k})| \ge \varepsilon_0 \Rightarrow 0 = |f(x^0) - f(x^0)| \ge \varepsilon_0 > 0. $$
+	Получили противоречие. Следовательно, функция равномерно непрерывна.
+\end{proof}
+
+\begin{theorem}[Больцано-Вейерштрасса / о промежуточных значениях]
+	Пусть:
+	\begin{enumerate}
+		\item $f(x) \in C^0(G)$, $G \subset \mathbb{R}^n$ — область (связное открытое множество).
+		\item $\exists a, b \in G : f(a) = A, f(b) = B$.
+	\end{enumerate}
+	Тогда $f(x)$ принимает в $G$ все значения между $A$ и $B$.
+	$$ (\forall C : A < C < B \quad \exists c \in G : f(c) = C). $$
+\end{theorem}
+
+\begin{proof}
+	Так как $G$ — область, то $a$ и $b$ можно соединить непрерывной кривой $\Gamma \subset G$.
+	Пусть $\Gamma : x = x(t), t \in [\alpha, \beta]$, причем $x(\alpha) = a, x(\beta) = b$.
+	
+	Рассмотрим сложную функцию $\varphi(t) = f(x(t))$.
+	Так как $f$ и $x(t)$ непрерывны, то $\varphi(t) \in C^0[\alpha, \beta]$.
+	При этом $\varphi(\alpha) = A, \varphi(\beta) = B$.
+	
+	По теореме Больцано-Коши для функции одной переменной (Т.Б.К.), $\varphi(t)$ принимает на $[\alpha, \beta]$ все значения между $A$ и $B$.
+	Так как множество значений $\varphi(t)$ входит в множество значений $f(x)$ (поскольку $x(t) \in G$), то
+	$$ \forall C \in (A, B) \quad \exists t_c \in [\alpha, \beta] : \varphi(t_c) = C \Rightarrow f(x(t_c)) = C. $$
+	Точка $c = x(t_c) \in G$. Теорема доказана.
+\end{proof}

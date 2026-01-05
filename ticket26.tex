@@ -1,0 +1,125 @@
+\section{Свойства кратного интеграла}
+
+% Основано на странице 36 (низ) и странице 37 рукописи
+
+\begin{property}[Свойство 1]
+	\begin{equation*}
+		\int_G 1 \, dx = m(G).
+	\end{equation*}
+\end{property}
+
+\begin{proof}
+	Для любого разбиения $T_G$:
+	\begin{equation*}
+		\sigma_T(1, \xi, G) = \sum_{i=1}^N 1 \cdot m(G_i) = \sum_{i=1}^N m(G_i) = m(G).
+	\end{equation*}
+\end{proof}
+
+\begin{property}[Свойство 2]
+	Пусть $f(x) \ge 0$, $f(x) \in In(G)$, $G$ --- ИЖ (измеримое по Жордану).
+	Тогда:
+	\begin{equation*}
+		\int_G f(x) \, dx \ge 0.
+	\end{equation*}
+\end{property}
+
+\begin{property}[Свойство 3 (Линейность)]
+	Пусть $f_1(x), f_2(x) \in In(G)$, $\alpha, \beta \in \mathbb{R}$.
+	Тогда:
+	\begin{enumerate}
+		\item $[\alpha f_1(x) + \beta f_2(x)] \in In(G)$.
+		\item $\int_G [\alpha f_1(x) + \beta f_2(x)] \, dx = \alpha \int_G f_1(x) \, dx + \beta \int_G f_2(x) \, dx$.
+	\end{enumerate}
+\end{property}
+
+\begin{property}[Свойство 4 (Монотонность)]
+	Пусть $f_1(x), f_2(x) \in In(G)$, $G$ --- ИЖ.
+	Если $f_1(x) \le f_2(x)$, то:
+	\begin{equation*}
+		\int_G f_1(x) \, dx \le \int_G f_2(x) \, dx.
+	\end{equation*}
+\end{property}
+
+\begin{property}[Свойство 5 (Теорема о среднем)]
+	Пусть $f(x) \in C^0(G)$, $G$ --- ИЖ, компакт, связное.
+	Тогда существует точка $\xi \in G$ такая, что:
+	\begin{equation*}
+		\int_G f(x) \, dx = f(\xi) \cdot m(G).
+	\end{equation*}
+\end{property}
+
+\begin{proof}
+	1. Если $m(G) = 0 \Rightarrow$ очевидно ($0=0$).
+	
+	2. Пусть $m(G) > 0$.
+	Пусть $\mu = \min_{x \in G} f$, $M = \max_{x \in G} f$.
+	Тогда $\mu \le f(x) \le M$ для $\forall x \in G$.
+	Интегрируя неравенство:
+	\begin{equation*}
+		\mu \cdot m(G) \le \int_G f(x) \, dx \le M \cdot m(G) \implies \mu \le \frac{1}{m(G)} \int_G f(x) \, dx \le M.
+	\end{equation*}
+	Функция непрерывная на связном множестве и принимающая значения $\mu$ и $M$, принимает и все промежуточные значения.
+	Следовательно, существует $\xi \in G$ такая, что:
+	\begin{equation*}
+		f(\xi) = \frac{1}{m(G)} \int_G f(x) \, dx.
+	\end{equation*}
+\end{proof}
+
+\begin{property}[Свойство 6 (Аддитивность по области)]
+	Пусть $G = \bigcup_{k=1}^m G_k$ (объединение непересекающихся ИЖ множеств), $k=\overline{1,m}$.
+	Тогда $f(x) \in In(G) \iff f(x) \in In(G_k)$ для всех $k=\overline{1,m}$, и
+	\begin{equation*}
+		\int_G f(x) \, dx = \sum_{k=1}^m \int_{G_k} f(x) \, dx.
+	\end{equation*}
+\end{property}
+
+\begin{property}[Свойство 7 (Оценка модуля)]
+	Если $f(x) \in In(G)$, то $|f(x)| \in In(G)$ (обратное неверно).
+	И выполняется неравенство:
+	\begin{equation*}
+		\left| \int_G f(x) \, dx \right| \le \int_G |f(x)| \, dx.
+	\end{equation*}
+\end{property}
+
+\begin{lemma}
+	Пусть:
+	\begin{enumerate}
+		\item $f(x)$ ограничена на $G$.
+		\item $G$ --- измеримое по Жордану.
+		\item $m(E) = 0$.
+	\end{enumerate}
+	Если $\forall T = \{G_k\}, k=\overline{1,N}$ отбросить в интегральной суммы $\sigma_T$ слагаемые, которые соответствуют множествам $G_i : G_i \cap E \neq \emptyset$, то это не повлияет ни на существование, ни на величину предела $\lim_{\lambda(T) \to 0} \sigma_T$.
+\end{lemma}
+
+\begin{proof}
+	1. Если $m(G) = 0 \Rightarrow$ утверждение справедливо, так как $\forall T \ \sigma_T = 0$.
+	
+	2. Пусть $m(G) > 0$.
+	$|f(x)| \le C$, $x \in G$.
+	Так как $m(E) = 0 \Rightarrow \forall \varepsilon > 0 \ \exists A$ --- КМ (клеточное множество):
+	\begin{equation*}
+		\begin{cases}
+			m(A) < \frac{\varepsilon}{4C} \\
+			E \subset A
+		\end{cases}
+	\end{equation*}
+	
+	Пусть $T = \{G_1, \dots, G_m ; G_{m+1}, \dots, G_N\}$, где:
+	\begin{itemize}
+		\item $\{G_1, \dots, G_m\}$: $G_i \cap A \neq \emptyset, i=\overline{1,m}$.
+		\item $\{G_{m+1}, \dots, G_N\}$: $G_i \cap A = \emptyset, i=\overline{m+1,N}$.
+	\end{itemize}
+	
+	Существует $\delta > 0$: при $\lambda(T) < \delta$ сумма мер пересекающихся с $A$ частей мала:
+	\begin{equation*}
+		\sum_{i=1}^m m(G_i) < \frac{\varepsilon}{C} \implies \forall T : \lambda(T) < \delta \Rightarrow \sigma_T = \sigma'_T + \sigma''_T.
+	\end{equation*}
+	Где $\sigma'_T = \sum_{i=1}^m f(\xi_i) m(G_i)$ (сумма по пересекающимся с $E$), $\sigma''_T = \sum_{i=m+1}^N f(\xi_i) m(G_i)$.
+	
+	Оценим модуль первой части:
+	\begin{equation*}
+		|\sigma'_T| \le \sum_{i=1}^m |f(\xi_i)| \cdot m(G_i) \le C \sum_{i=1}^m m(G_i) < C \cdot \frac{\varepsilon}{C} = \varepsilon.
+	\end{equation*}
+	Следовательно, $\lim_{\lambda(T) \to 0} \sigma'_T = 0$.
+	Значит, $\lim \sigma_T = I \iff \lim \sigma''_T = I$.
+\end{proof}

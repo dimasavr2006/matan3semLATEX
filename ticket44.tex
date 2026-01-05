@@ -1,0 +1,67 @@
+\section{Поверхностный интеграл первого рода. Поток векторного поля. Поверхностный интеграл второго рода. Определения. Вычисление}
+
+\subsection{Поверхностный интеграл первого рода}
+
+\begin{definition}
+	Пусть $\Sigma$ — простая поверхность, заданная параметрически:
+	$$ \Sigma = \{ \vec{r} = \vec{r}(u, v), \quad (u, v) \in \Omega \}, $$
+	где $\Omega$ — квадрируемая область (измеримая по Жордану).
+	Пусть на поверхности задана функция $F(x, y, z) \in C^0(\Sigma)$.
+	
+	\textbf{Поверхностным интегралом I рода} от функции $F(x, y, z)$ по поверхности $\Sigma$ называется интеграл:
+	$$ \iint_{\Sigma} F(x, y, z) \, dS \stackrel{def}{=} \iint_{\Omega} F(x(u, v), y(u, v), z(u, v)) \cdot |[\vec{r}_u, \vec{r}_v]| \, du \, dv. $$
+\end{definition}
+
+Здесь $dS = |[\vec{r}_u, \vec{r}_v]| \, du \, dv = \sqrt{EG - F^2} \, du \, dv$ — элемент площади поверхности, где $E, G, F$ — коэффициенты первой квадратичной формы поверхности:
+$$ E = (\vec{r}_u, \vec{r}_u), \quad G = (\vec{r}_v, \vec{r}_v), \quad F = (\vec{r}_u, \vec{r}_v). $$
+
+\begin{remark}
+	Если $F(x, y, z) > 0$, то $F$ можно интерпретировать как поверхностную плотность $\Sigma$. Тогда масса поверхности $\Sigma$ вычисляется как:
+	$$ \text{масса } \Sigma = \iint_{\Sigma} F \, dS. $$
+\end{remark}
+
+\begin{remark}
+	Если поверхность $\Sigma$ задана явным уравнением $z = f(x, y)$, где $(x, y) \in \Omega$ и $f \in C^1(\Omega)$, то:
+	$$ \iint_{\Sigma} F(x, y, z) \, dS = \iint_{\Omega} F(x, y, f(x, y)) \sqrt{1 + (f'_x)^2 + (f'_y)^2} \, dx \, dy. $$
+\end{remark}
+
+\subsection{Поверхностный интеграл второго рода}
+
+Пусть $\Sigma$ — простая поверхность. Пусть в окрестности $U(\Sigma)$ задано векторное поле $\vec{a}(x, y, z) = (P(x, y, z), Q(x, y, z), R(x, y, z))$, где $P, Q, R \in C^0(U(\Sigma))$.
+
+Пусть $\Sigma$ ориентируема, и выбрана сторона поверхности, определяемая полем единичных нормалей $\vec{n}$:
+$$ \vec{n} = \frac{\vec{N}}{|\vec{N}|} = \frac{[\vec{r}_u, \vec{r}_v]}{|[\vec{r}_u, \vec{r}_v]|}, \quad \vec{N} \neq \vec{0}. $$
+Заметим, что скалярная функция $(\vec{a}, \vec{n}) \in C^0(\Sigma)$. Знак этой функции зависит от ориентации $\Sigma$.
+
+\begin{definition}
+	\textbf{Потоком векторного поля} $\vec{a}(x, y, z)$ через ориентированную поверхность $\Sigma$ называют поверхностный интеграл I рода от нормальной составляющей вектора $\vec{a}$:
+	$$ \Pi = \iint_{\Sigma} (\vec{a}, \vec{n}) \, dS. $$
+	Этот интеграл называется \textbf{поверхностным интегралом II рода}.
+\end{definition}
+
+\subsubsection{Обозначения и связь с координатами}
+Используя направляющие косинусы нормали $\vec{n} = (\cos \widehat{nx}, \cos \widehat{ny}, \cos \widehat{nz})$, интеграл записывают в виде:
+$$ \iint_{\Sigma} (\vec{a}, \vec{n}) \, dS = \iint_{\Sigma} (P \cos \widehat{nx} + Q \cos \widehat{ny} + R \cos \widehat{nz}) \, dS = \iint_{\Sigma} P \, dy \, dz + Q \, dx \, dz + R \, dx \, dy. $$
+
+\subsubsection{Вычисление поверхностного интеграла II рода}
+
+Для вычисления интеграла переходим к параметрам $(u, v)$ в области $\Omega$.
+Так как $dS = |\vec{N}| \, du \, dv = |[\vec{r}_u, \vec{r}_v]| \, du \, dv$, получаем:
+$$ \iint_{\Sigma} (\vec{a}, \vec{n}) \, dS = \iint_{\Omega} \left(\vec{a}, \frac{\vec{N}}{|\vec{N}|}\right) |[\vec{r}_u, \vec{r}_v]| \, du \, dv = \iint_{\Omega} (\vec{a}, \vec{N}) \, du \, dv. $$
+Таким образом:
+$$ \iint_{\Sigma} (\vec{a}, \vec{n}) \, dS = \iint_{\Omega} (\vec{a}, [\vec{r}_u, \vec{r}_v]) \, du \, dv. $$
+
+Распишем через смешанное произведение (определитель):
+$$ \iint_{\Sigma} P \, dy \, dz + Q \, dx \, dz + R \, dx \, dy = \iint_{\Omega} \begin{vmatrix} P & Q & R \\ x_u & y_u & z_u \\ x_v & y_v & z_v \end{vmatrix} \, du \, dv. $$
+В этом выражении функции $P, Q, R$ зависят от $(x(u,v), y(u,v), z(u,v))$.
+
+\begin{remark}[Случай явного задания поверхности]
+	Пусть $\Sigma$ задана уравнением $z = f(x, y)$, $(x, y) \in \Omega$, $f \in C^1(\Omega)$.
+	Выберем ориентацию, где нормаль $\vec{n}$ составляет острый угол с осью $Oz$ («верхняя» сторона).
+	Тогда нормальный вектор:
+	$$ \vec{N} = (-f'_x, -f'_y, 1), \quad \cos \widehat{nz} = \frac{1}{\sqrt{1 + (f'_x)^2 + (f'_y)^2}} > 0. $$
+	В этом случае формула вычисления принимает вид:
+	$$ \iint_{\Sigma} R(x, y, z) \, dx \, dy = \iint_{\Omega} R(x, y, f(x, y)) \, dx \, dy. $$
+	Для общего случая поля $\vec{a}=(P,Q,R)$:
+	$$ \iint_{\Sigma} P \, dy \, dz + Q \, dx \, dz + R \, dx \, dy = \iint_{\Omega} \left[ -P f'_x - Q f'_y + R \right] \, dx \, dy. $$
+\end{remark}

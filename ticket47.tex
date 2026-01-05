@@ -1,0 +1,107 @@
+\section{Циркуляция векторного поля по контуру. Формула Стокса. Инвариантное определение вихря (ротора) векторного поля}
+
+\subsection{Циркуляция векторного поля}
+
+\begin{definition}
+	Пусть $\gamma$ --- замкнутый контур. \textbf{Циркуляцией} векторного поля $\bar{a}$ по контуру $\gamma$ называется криволинейный интеграл второго рода:
+	\[
+	\text{Ц}_\gamma = \oint_\gamma (\bar{a}, d\bar{r}).
+	\]
+\end{definition}
+
+\begin{definition}
+	Если $\Gamma = \partial \Sigma$, то говорят, что поверхность $\Sigma$ \textbf{натянута} на контур $\Gamma$.
+\end{definition}
+
+\subsection{Формула Стокса}
+
+\begin{theorem}[Стокса]
+	Пусть выполнены следующие условия:
+	\begin{enumerate}
+		\item $\Sigma$ --- простая поверхность: $\Sigma = \{ \bar{r} = \bar{r}(u, v), \, (u, v) \in \Omega \subset \mathbb{R}^2 \}$.
+		\item $\Omega$ --- замкнутая область.
+		\item $\partial \Omega$ --- положительно ориентированный, гладкий (или кусочно-гладкий) контур. $\partial \Sigma = \{ \bar{r} = \bar{r}(u(t), v(t)), \, t \in [\alpha, \beta] \}$ (край поверхности $\Sigma$). Это означает, что ориентация края $\partial \Sigma$ согласована с ориентацией поверхности $\Sigma$ (правило штопора/буравчика).
+		\item Векторное поле $\bar{a} = (P(x,y,z), Q(x,y,z), R(x,y,z)) \in C^1(\mathcal{V}(\Sigma))$, где $\mathcal{V}(\Sigma)$ --- окрестность поверхности.
+		\item $\gamma$ --- контур, являющийся краем поверхности ($\gamma = \partial \Sigma$).
+	\end{enumerate}
+	
+	Тогда циркуляция векторного поля $\bar{a}$ по контуру $\Gamma = \partial \Sigma$ равна потоку вихря этого поля через поверхность, натянутую на контур $\Gamma$:
+	\[
+	\text{Ц}_\Gamma = \oint_{\partial \Sigma} (\bar{a}, d\bar{r}) = \iint_{\Sigma} (\text{rot}\,\bar{a}, \bar{n}) \, dS = \Pi_{\text{rot}\,\bar{a}}.
+	\]
+\end{theorem}
+
+\begin{proof}
+	Рассмотрим левую часть равенства (циркуляцию). Пусть край $\partial \Sigma$ параметризуется как $\bar{r} = \bar{r}(u(t), v(t))$, $\alpha \le t \le \beta$. Тогда:
+	\[
+	\oint_{\partial \Sigma} (\bar{a}, d\bar{r}) = \int_\alpha^\beta (\bar{a}(\bar{r}(t)), \bar{r}'(t)) \, dt.
+	\]
+	Так как $d\bar{r} = \bar{r}_u du + \bar{r}_v dv$, то подынтегральное выражение можно переписать через дифференциалы параметров $u$ и $v$:
+	\[
+	(\bar{a}, d\bar{r}) = (\bar{a}, \bar{r}_u du + \bar{r}_v dv) = (\bar{a}, \bar{r}_u) du + (\bar{a}, \bar{r}_v) dv.
+	\]
+	Тогда криволинейный интеграл по пространственному контуру $\partial \Sigma$ сводится к криволинейному интегралу по границе плоской области $\partial \Omega$:
+	\[
+	\oint_{\partial \Sigma} (\bar{a}, d\bar{r}) = \oint_{\partial \Omega} \underbrace{(\bar{a}, \bar{r}_u)}_{P^*} du + \underbrace{(\bar{a}, \bar{r}_v)}_{Q^*} dv.
+	\]
+	Применим к этому интегралу \textbf{формулу Грина} для области $\Omega$:
+	\[
+	\oint_{\partial \Omega} P^* du + Q^* dv = \iint_{\Omega} \left( \frac{\partial Q^*}{\partial u} - \frac{\partial P^*}{\partial v} \right) du \, dv.
+	\]
+	Рассмотрим выражение под интегралом:
+	\[
+	\frac{\partial}{\partial u} (\bar{a}, \bar{r}_v) - \frac{\partial}{\partial v} (\bar{a}, \bar{r}_u) = 
+	\left( \frac{\partial \bar{a}}{\partial u}, \bar{r}_v \right) + (\bar{a}, \bar{r}_{vu}) - \left( \frac{\partial \bar{a}}{\partial v}, \bar{r}_u \right) - (\bar{a}, \bar{r}_{uv}).
+	\]
+	Учитывая, что $\bar{r}_{uv} = \bar{r}_{vu}$ (смешанные производные равны), слагаемые с $\bar{a}$ сокращаются.
+	Используя правило дифференцирования сложной функции $\frac{\partial \bar{a}}{\partial u} = (\bar{r}_u, \nabla)\bar{a}$ (или расписывая через компоненты), после алгебраических преобразований можно показать, что:
+	\[
+	\left( \frac{\partial \bar{a}}{\partial u}, \bar{r}_v \right) - \left( \frac{\partial \bar{a}}{\partial v}, \bar{r}_u \right) = (\text{rot}\,\bar{a}, [\bar{r}_u, \bar{r}_v]).
+	\]
+	Таким образом, двойной интеграл принимает вид:
+	\[
+	\iint_{\Omega} (\text{rot}\,\bar{a}, [\bar{r}_u, \bar{r}_v]) \, du \, dv.
+	\]
+	Вспоминая определение поверхностного интеграла (где $\bar{n} dS = [\bar{r}_u, \bar{r}_v] du dv$ для ориентированной поверхности), получаем:
+	\[
+	\iint_{\Omega} (\text{rot}\,\bar{a}, \bar{n}) \underbrace{|[\bar{r}_u, \bar{r}_v]| \, du \, dv}_{dS} = \iint_{\Sigma} (\text{rot}\,\bar{a}, \bar{n}) \, dS.
+	\]
+\end{proof}
+
+\begin{property}
+	Формула Стокса справедлива и для кусочно-гладких поверхностей (интеграл разбивается на сумму интегралов по гладким кускам).
+\end{property}
+
+\subsection{Инвариантность ротора (rot a)}
+
+Введем определение ротора через координаты в евклидовом пространстве $E^3$ (с правой ориентацией базиса):
+\[
+\text{rot}\,\bar{a} = \left( \frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z} \right) \bar{i} + \left( \frac{\partial P}{\partial z} - \frac{\partial R}{\partial x} \right) \bar{j} + \left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right) \bar{k}.
+\]
+Покажем, что вектор $\text{rot}\,\bar{a}$ не зависит от выбора декартовой системы координат (инвариантность).
+
+Пусть $M \in G$, $|\bar{n}| = 1$ --- произвольный единичный вектор. Рассмотрим $\partial \sigma_\varepsilon$ --- окружность (контур) с центром в точке $M$ радиуса $\varepsilon$, лежащую в плоскости, перпендикулярной $\bar{n}$. Ориентация $\partial \sigma_\varepsilon$ согласована с $\bar{n}$ по правилу правого винта. Пусть $\sigma_\varepsilon$ --- плоский круг, ограниченный этим контуром.
+
+Применим к $\sigma_\varepsilon$ теорему Стокса:
+\[
+\text{Ц}_{\partial \sigma_\varepsilon} = \oint_{\partial \sigma_\varepsilon} (\bar{a}, d\bar{r}) = \iint_{\sigma_\varepsilon} (\text{rot}\,\bar{a}, \bar{n}) \, dS.
+\]
+Применим теорему о среднем для поверхностного интеграла:
+\[
+\iint_{\sigma_\varepsilon} (\text{rot}\,\bar{a}, \bar{n}) \, dS = (\text{rot}\,\bar{a}(M'), \bar{n}) \cdot \pi \varepsilon^2,
+\]
+где $M' \in \sigma_\varepsilon$.
+
+Разделим на площадь круга $S_\varepsilon = \pi \varepsilon^2$ и перейдем к пределу при $\varepsilon \to 0$ (при этом $M' \to M$):
+\[
+\lim_{\varepsilon \to 0} \frac{\text{Ц}_{\partial \sigma_\varepsilon}}{\pi \varepsilon^2} = \lim_{M' \to M} (\text{rot}\,\bar{a}(M'), \bar{n}) = (\text{rot}\,\bar{a}(M), \bar{n}).
+\]
+
+\begin{definition}[Инвариантное определение проекции ротора]
+	Проекция ротора на направление $\bar{n}$ в точке $M$ есть предел отношения циркуляции поля по контуру малой площадки, перпендикулярной $\bar{n}$, к величине этой площадки, при стягивании площадки в точку:
+	\[
+	\text{pr}_{\bar{n}} \text{rot}\,\bar{a} = (\text{rot}\,\bar{a}, \bar{n}) = \lim_{S \to 0} \frac{\oint_{\partial S} (\bar{a}, d\bar{r})}{S}.
+	\]
+\end{definition}
+
+Так как $\bar{n}$ имеет любое направление, то вектор $\text{rot}\,\bar{a}$ определен геометрически и не зависит от выбора ПДСК (прямоугольной декартовой системы координат).

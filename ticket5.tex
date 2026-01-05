@@ -1,0 +1,79 @@
+\section{Функции нескольких переменных. Пределы}
+
+\subsection{Основные понятия}
+
+\begin{definition}
+	Функция $f: D \to \mathbb{R}$, где $D \subset \mathbb{R}^n$, называется \textbf{функцией нескольких переменных}.
+	Обозначается: $f(x) = f(x_1, x_2, \dots, x_n)$, $x \in D$.
+\end{definition}
+
+\begin{example}
+	$f(x) = \sqrt{1 - x_1^2 - x_2^2}$, $D = \{ (x_1, x_2) \in \mathbb{R}^2 : x_1^2 + x_2^2 \le 1 \}$ (полусфера).
+	
+	$f(x) = \ln(x_1^2 + x_2^2)$, $D = \{ (x_1, x_2) \in \mathbb{R}^2 \setminus \{(0,0)\} \}$.
+\end{example}
+
+\subsection{Предел функции}
+
+Пусть $f(x)$ определена в проколотой окрестности $\mathring{U}(x^0)$.
+
+\begin{definition}[по Коши]
+	Число $A \in \mathbb{R}$ называется пределом функции $f(x)$ в точке $x_0$ ($x_0 \in \mathbb{R}^n$), если:
+	$$ \forall \varepsilon > 0 \quad \exists \delta = \delta(\varepsilon) > 0 : \forall x \in \mathring{U}(x^0) \cap B(x^0, \delta) \Rightarrow |f(x) - A| < \varepsilon. $$
+	Записывается: $\lim_{x \to x^0} f(x) = A$.
+\end{definition}
+
+\begin{definition}[по Гейне]
+	Число $A \in \mathbb{R}$ называется пределом функции $f(x)$ в точке $x_0$ ($x^0 \in \mathbb{R}^n$), если для любой последовательности $\{x^{(k)}\}$, сходящейся к $x^0$ ($x^{(k)} \xrightarrow{k \to \infty} x^0$), соответствующая последовательность значений функции сходится к $A$:
+	$$ \forall \{x^{(k)}\} \xrightarrow{k \to \infty} x^0 \Rightarrow \{f(x^{(k)})\} \xrightarrow{k \to \infty} A. $$
+	(При этом предполагается $x^{(k)} \neq x^0$).
+\end{definition}
+
+\subsection{Двойной и повторный пределы}
+
+% Исправленное определение предела по множеству (добавлена проколотая окрестность)
+\begin{definition}
+	Пусть $f(x): D \to \mathbb{R}$, $M \subset D$, $x^0$ — предельная точка $M$. Число $A$ называют \textbf{пределом $f(x)$ по множеству $M$} в точке $x^0$, если
+	$$ \forall \varepsilon > 0 \quad \exists \delta = \delta(\varepsilon) > 0 : \forall x \in M \cap \mathring{B}(x^0, \delta) \Rightarrow |f(x) - A| < \varepsilon. $$
+	Обозначение:
+	$$ A = \lim_{\substack{x \to x^0 \\ x \in M}} f(x). $$
+\end{definition}
+
+% Исправленное определение по направлению (согласованы углы вектора l и аргументы функции)
+\begin{definition}
+	Пусть $f(x, y)$ определена в $\mathring{U}(x^0)$. Пределом $f(x, y)$ в точке $(x_0, y_0)$ \textbf{по направлению} $l = (\cos \alpha, \sin \alpha)$ называется выражение:
+	$$ \lim_{t \to 0+} f(x_0 + t \cos \alpha, y_0 + t \sin \alpha) = \lim_{\substack{(x,y) \to (x_0, y_0) \\ (x,y) \in L}} f(x, y), $$
+	где $L$ — луч с вершиной в точке $(x_0, y_0)$, идущий под углом $\alpha$ к оси $OX$.
+\end{definition}
+
+\textbf{NB:}
+\begin{enumerate}
+	\item Если существует $\lim_{\substack{x \to x^0 \\ x \in M}} f(x)$, то существует $\lim_{\substack{x \to x^0 \\ x \in M'}} f(x)$ для любого $M' \subset M$ ($x^0$ — предельная точка $M'$).
+	\item Если существует двойной предел $\lim_{\substack{x \to x_0 \\ y \to y_0}} f(x, y)$, то существует предел по любому направлению $l$.
+	\item Из существования и равенства пределов по любому направлению в точке $(x_0, y_0)$ \textbf{не следует} существования в этой точке двойного предела.
+\end{enumerate}
+
+% Исправленный пример (устранена опечатка в промежуточных вычислениях)
+\begin{example}
+	$f(x, y) = \frac{2x^2 y}{x^4 + y^2}$, $x \to 0, y \to 0$.
+	Покажем, что $\nexists \lim f(x, y)$.
+	
+	По Гейне:
+	\begin{itemize}
+		\item Пусть $(x_k, y_k) = (\frac{1}{k}, \frac{1}{k}) \xrightarrow{k \to \infty} (0,0)$.
+		$$ \lim_{k \to \infty} f(x_k, y_k) = \lim_{k \to \infty} \frac{2/k^3}{1/k^4 + 1/k^2} = \lim_{k \to \infty} \frac{2k}{1 + k^2} = 0. $$
+		\item Пусть $(x'_k, y'_k) = (\frac{1}{k}, \frac{1}{k^2}) \xrightarrow{k \to \infty} (0,0)$.
+		$$ \lim_{k \to \infty} f(x'_k, y'_k) = \lim_{k \to \infty} \frac{2/k^4}{1/k^4 + 1/k^4} = \lim_{k \to \infty} \frac{2/k^4}{2/k^4} = 1. $$
+	\end{itemize}
+	Пределы по разным путям различны ($0 \neq 1$) $\Rightarrow$ двойного предела не существует.
+\end{example}
+
+\begin{definition}
+	Пусть $f(x, y)$ определена на множестве $\Pi = \{ (x, y) : 0 < |x - x_0| < a, 0 < |y - y_0| < b \}$.
+	Пусть $\forall x \in (x_0 - a, x_0 + a), x \neq x_0$:
+	$$ \exists \lim_{y \to y_0} f(x, y) = g(x) \text{ (функция определена в } \mathring{U}(x_0)). $$
+	Если существует $\lim_{x \to x_0} g(x)$, то этот предел называют \textbf{повторным}:
+	$$ \lim_{x \to x_0} \lim_{y \to y_0} f(x, y). $$
+\end{definition}
+
+\textbf{NB:} Аналогичное определение для $\lim_{y \to y_0} \lim_{x \to x_0} f(x, y)$.

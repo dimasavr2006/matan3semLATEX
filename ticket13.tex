@@ -1,0 +1,82 @@
+\section{Дифференциалы высших порядков. Свойство отсутствия инвариантности формы}
+
+\subsection{Дифференциалы высших порядков}
+
+Пусть $f(x)$, $x \in G \subset \mathbb{R}^n$.
+Пусть существуют непрерывные частные производные I-го и II-го порядков.
+
+Дифференциал первого порядка:
+\[
+df(x) = \sum_{i=1}^n \frac{\partial f}{\partial x_i}(x) dx_i, \quad x \in G.
+\]
+Зафиксируем приращения аргументов: $dx_i, i=\overline{1,n}$. Тогда $df(x)$ можно рассматривать как функцию только от $x$.
+
+\begin{definition}
+	\textbf{Дифференциалом второго порядка} называется дифференциал от дифференциала первого порядка:
+	\[
+	d^2 f(x) = d(df(x)) = \sum_{k=1}^n \frac{\partial}{\partial x_k} (df(x)) dx_k.
+	\]
+\end{definition}
+
+Подставим выражение для $df(x)$:
+\[
+d^2 f(x) = \sum_{k=1}^n \frac{\partial}{\partial x_k} \left( \sum_{i=1}^n \frac{\partial f}{\partial x_i} dx_i \right) dx_k.
+\]
+Так как $dx_i$ зафиксированы (считаем $x_i$ независимыми переменными), то они являются константами при дифференцировании, и их можно вынести:
+\[
+d^2 f(x) = \sum_{k=1}^n \sum_{i=1}^n \frac{\partial}{\partial x_k} \left( \frac{\partial f}{\partial x_i} \right) dx_i dx_k = \sum_{k=1}^n \sum_{i=1}^n \frac{\partial^2 f}{\partial x_k \partial x_i} dx_i dx_k.
+\]
+
+Если все частные производные 2-го порядка непрерывны, то (по теореме о смешанных производных) порядок дифференцирования не важен, и формула часто записывается как квадратичная форма относительно $dx$:
+\[
+d^2 f(x) = \sum_{i,j=1}^n \frac{\partial^2 f}{\partial x_i \partial x_j} dx_i dx_j.
+\]
+
+\textbf{Обобщение на $m$-й порядок:}
+\[
+d^m f(x) = d(d^{m-1}f(x)) = \sum_{i_1 \dots i_m}^n \frac{\partial^m f}{\partial x_{i_1} \dots \partial x_{i_m}} dx_{i_1} \dots dx_{i_m}.
+\]
+
+\subsection{Свойство отсутствия инвариантности формы второго дифференциала}
+
+\begin{theorem}
+	Второй дифференциал $d^2 f$ \textbf{не обладает} свойством инвариантности формы.
+\end{theorem}
+
+\begin{proof}
+	Пусть $f(x)$, $x \in \mathbb{R}^n$, и переменные $x$ зависят от других переменных $u$: $x_i = \varphi_i(u)$, $u \in \mathbb{R}^m$.
+	Пусть $f(x)$ и $\varphi_i(u)$ имеют непрерывные частные производные 2-го порядка.
+	
+	Рассмотрим $df(x(u))$. В силу инвариантности формы первого дифференциала:
+	\[
+	df(x(u)) = \sum_{i=1}^n \frac{\partial f}{\partial x_i}(x) dx_i(u).
+	\]
+	Здесь $dx_i(u)$ — это дифференциалы функций $\varphi_i(u)$, они зависят от $u$ и $du$.
+	
+	Найдем второй дифференциал $d^2 f(x(u)) = d(df)$:
+	\[
+	d^2 f = d \left( \sum_{i=1}^n \frac{\partial f}{\partial x_i} dx_i \right).
+	\]
+	Используем правило дифференцирования произведения $d(uv) = v du + u dv$:
+	\[
+	d^2 f = \sum_{i=1}^n \left[ d\left( \frac{\partial f}{\partial x_i} \right) dx_i + \frac{\partial f}{\partial x_i} d(dx_i) \right].
+	\]
+	Раскроем первое слагаемое. Так как $\frac{\partial f}{\partial x_i}$ — сложная функция от $u$ (через $x$), её дифференциал:
+	\[
+	d\left( \frac{\partial f}{\partial x_i} \right) = \sum_{j=1}^n \frac{\partial}{\partial x_j} \left( \frac{\partial f}{\partial x_i} \right) dx_j = \sum_{j=1}^n \frac{\partial^2 f}{\partial x_j \partial x_i} dx_j.
+	\]
+	Подставляя обратно, получаем:
+	\[
+	d^2 f(x(u)) = \underbrace{\sum_{i=1}^n \sum_{j=1}^n \frac{\partial^2 f}{\partial x_j \partial x_i} dx_j dx_i}_{\text{Форма } d^2f \text{ для независ. перем.}} + \underbrace{\sum_{i=1}^n \frac{\partial f}{\partial x_i} d^2 x_i}_{\text{Добавочное слагаемое}}.
+	\]
+	
+	Сравним:
+	\begin{itemize}
+		\item Если $x$ — независимые переменные, то $dx_i = \text{const}$, $d^2 x_i = 0$, и формула имеет вид $d^2 f = \sum \frac{\partial^2 f}{\partial x_i \partial x_j} dx_i dx_j$.
+		\item Если $x$ — зависимые переменные (функции), то $d^2 x_i \neq 0$ (вообще говоря), и появляется дополнительное слагаемое $\sum \frac{\partial f}{\partial x_i} d^2 x_i$.
+	\end{itemize}
+	Следовательно, форма записи меняется.
+\end{proof}
+
+\textbf{Частный случай:}
+Если $x_i$ линейно зависят от $u$ (линейное преобразование: $x_i = a_i + \sum b_{ij} u_j$), то $dx_i$ — константы относительно $u$, следовательно $d^2 x_i = 0$. В этом случае инвариантность формы сохраняется.
